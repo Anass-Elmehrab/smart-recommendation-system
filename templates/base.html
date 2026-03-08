@@ -1,0 +1,184 @@
+{% load static %}
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>{% block title %}SmartRec - AI-Powered Streaming{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f42525",
+                        "background-light": "#f8f5f5",
+                        "background-dark": "#120808",
+                        "card-dark": "#1c0e0e",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .glass-nav {
+            background: rgba(18, 8, 8, 0.8);
+            backdrop-filter: blur(12px);
+        }
+
+        .ai-glow {
+            box-shadow: 0 0 15px rgba(244, 37, 37, 0.3);
+            border: 1px solid rgba(244, 37, 37, 0.4);
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+            {
+            % block extra_css %
+        }
+
+            {
+            % endblock extra_css %
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 selection:bg-primary selection:text-white">
+
+    {% block navbar %}
+    <!-- Sticky Top Navigation -->
+    <nav class="fixed top-0 z-50 w-full border-b border-white/10 glass-nav">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-12">
+                <a href="{% url 'landing' %}" class="flex items-center gap-2 text-primary">
+                    <span class="material-symbols-outlined text-3xl">auto_awesome</span>
+                    <h1 class="text-2xl font-bold tracking-tight text-slate-100">SmartRec</h1>
+                </a>
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
+                    <a class="hover:text-primary transition-colors {% if request.resolver_match.url_name == 'landing' %}text-slate-100{% endif %}"
+                        href="{% url 'landing' %}">Home</a>
+                    <a class="hover:text-primary transition-colors {% if request.resolver_match.url_name == 'dashboard' %}text-slate-100{% endif %}"
+                        href="{% url 'dashboard' %}">Dashboard</a>
+                    <a class="hover:text-primary transition-colors {% if request.resolver_match.url_name == 'trending' %}text-slate-100{% endif %}"
+                        href="{% url 'trending' %}">Trending</a>
+                    <a class="hover:text-primary transition-colors {% if request.resolver_match.url_name == 'admin_analytics' %}text-slate-100{% endif %}"
+                        href="{% url 'admin_analytics' %}">Analytics</a>
+                </div>
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="relative hidden lg:block">
+                    <span
+                        class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">search</span>
+                    <input
+                        class="bg-white/5 border border-white/10 rounded-lg pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none w-64"
+                        placeholder="Search titles, AI tags..." type="text" />
+                </div>
+                <a href="{% url 'register' %}"
+                    class="bg-primary hover:bg-primary/90 text-white px-5 py-2 rounded-lg text-sm font-bold transition-all">
+                    Subscribe
+                </a>
+                <a href="{% url 'profile_settings' %}">
+                    <div class="w-10 h-10 rounded-full border border-primary/20 bg-cover bg-center"
+                        data-alt="User profile avatar portrait"
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAxRxdpDpUjGUKMpb2f9uP9y6BBivftpLqKeBHBlnihLfKjl0FyReNtdyo8YK3-5nf36hL2sM14tfJYpBgpScoRuNR4mJv_Lp1m_ebzq2l_wIVlPfzcFiaBMycDVylwNgfTGIpBaRgc8mJHceXUJa4bH8T0J96DpQvQ5unC-P7JfGR7fHlUrGS_8GbOYQrM7ua35KlAzVmy6UwLC81lg5ViWq3tgEnibOrkRJf1PBES8411R2SwZadujy3IbrL2P5X2OUh-ixK7dII')">
+                    </div>
+                </a>
+            </div>
+        </div>
+    </nav>
+    {% endblock navbar %}
+
+    <main class="pt-20">
+        {% block content %}
+        {% endblock content %}
+    </main>
+
+    {% block footer %}
+    <!-- Footer -->
+    <footer class="bg-card-dark border-t border-white/5 py-16 px-6 lg:px-12 mt-20">
+        <div class="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-1">
+                <div class="flex items-center gap-2 text-primary mb-6">
+                    <span class="material-symbols-outlined text-2xl">auto_awesome</span>
+                    <h2 class="text-xl font-bold tracking-tight text-slate-100">SmartRec</h2>
+                </div>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Personalizing the way the world watches. Driven by ethical AI and a passion for cinematic
+                    excellence.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6">Browse</h4>
+                <ul class="space-y-4 text-sm text-slate-400">
+                    <li><a class="hover:text-primary transition-colors" href="#">Live TV</a></li>
+                    <li><a class="hover:text-primary transition-colors" href="#">Originals</a></li>
+                    <li><a class="hover:text-primary transition-colors" href="#">Kids</a></li>
+                    <li><a class="hover:text-primary transition-colors" href="#">Awards</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6">Account</h4>
+                <ul class="space-y-4 text-sm text-slate-400">
+                    <li><a class="hover:text-primary transition-colors" href="{% url 'profile_settings' %}">My
+                            Profile</a></li>
+                    <li><a class="hover:text-primary transition-colors" href="#">Billing</a></li>
+                    <li><a class="hover:text-primary transition-colors" href="{% url 'dashboard' %}">Dashboard</a></li>
+                    <li><a class="hover:text-primary transition-colors" href="{% url 'profile_settings' %}">Settings</a>
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6">Connect</h4>
+                <div class="flex gap-4 mb-6">
+                    <a class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center hover:bg-primary transition-colors"
+                        href="#"><span class="material-symbols-outlined text-white text-xl">share</span></a>
+                    <a class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center hover:bg-primary transition-colors"
+                        href="#"><span class="material-symbols-outlined text-white text-xl">language</span></a>
+                    <a class="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center hover:bg-primary transition-colors"
+                        href="#"><span class="material-symbols-outlined text-white text-xl">mail</span></a>
+                </div>
+                <div class="p-4 rounded-xl bg-primary/10 border border-primary/20">
+                    <p class="text-primary text-xs font-bold uppercase mb-1 tracking-widest">Support</p>
+                    <p class="text-white text-sm">24/7 AI Assistant</p>
+                </div>
+            </div>
+        </div>
+        <div
+            class="max-w-[1440px] mx-auto pt-12 mt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+            <p class="text-slate-500 text-xs">© 2024 SmartRec Streaming Inc. All rights reserved.</p>
+            <div class="flex gap-8 text-xs text-slate-500">
+                <a class="hover:text-slate-300" href="#">Privacy Policy</a>
+                <a class="hover:text-slate-300" href="#">Terms of Service</a>
+                <a class="hover:text-slate-300" href="#">Cookies</a>
+            </div>
+        </div>
+    </footer>
+    {% endblock footer %}
+</body>
+
+</html>

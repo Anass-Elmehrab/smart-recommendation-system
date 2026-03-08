@@ -1,0 +1,318 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Banner -->
+<section class="relative w-full h-[85vh] overflow-hidden">
+    <div class="absolute inset-0 bg-cover bg-center" data-alt="Cinematic space nebula movie background"
+        style="background-image: linear-gradient(to right, rgba(18,8,8,1) 0%, rgba(18,8,8,0.4) 40%, rgba(18,8,8,0.1) 100%), url('https://lh3.googleusercontent.com/aida-public/AB6AXuC35jlJSObY4YEo8hH9z9FkpkAxBcdt70LakfM_bxaxPrCYDdWat8Jf4fiyX_SJPCf-MU7uZoDOnaCt0io_asatVBwyEw3umlItizBzjNLxsx6Y-FmoOrVf5JboncaBfwC43Wr2m25HuNlfkP0xbVpcAFVKtJYRufZajHb-zDqwlgy9-It3agqBkNdjQjmDzAiB7LL_B-2Oz-Qzou6vZWG6MgG7XzOjfeoeRVq_edVp_NNTzvotzadpjVP_P3rlxqbMie1jeWTDsNU')">
+    </div>
+    <div class="relative z-10 h-full max-w-[1440px] mx-auto px-6 lg:px-12 flex flex-col justify-center">
+        <div class="max-w-2xl space-y-6">
+            <div class="flex items-center gap-2 bg-primary/20 border border-primary/30 w-fit px-3 py-1 rounded-full">
+                <span class="material-symbols-outlined text-primary text-sm">bolt</span>
+                <span class="text-primary text-xs font-bold uppercase tracking-widest">Trending Choice</span>
+            </div>
+            <h1 class="text-6xl lg:text-8xl font-black leading-none text-white tracking-tighter">
+                NEBULA<br /><span class="text-primary">REBORN</span>
+            </h1>
+            <p class="text-lg text-slate-300 max-w-lg leading-relaxed">
+                In a galaxy where AI rules the stars, one rogue algorithm discovers the truth about human consciousness.
+                Experience the visual masterpiece of the decade.
+            </p>
+            <div class="flex flex-wrap gap-4 pt-4">
+                <a href="{% url 'content_detail' 1 %}"
+                    class="bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-xl font-bold flex items-center gap-2 transition-transform active:scale-95">
+                    <span class="material-symbols-outlined">play_arrow</span>
+                    Watch Now
+                </a>
+                <a href="{% url 'content_detail' 1 %}"
+                    class="bg-white/10 hover:bg-white/20 backdrop-blur-md text-white px-8 py-4 rounded-xl font-bold border border-white/20 transition-all flex items-center">
+                    More Details
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Recommended Section (Horizontal Scroll) -->
+<section class="py-12 pl-6 lg:pl-12 overflow-hidden">
+    <div class="flex items-center justify-between pr-6 lg:pr-12 mb-8">
+        <div class="flex items-center gap-3">
+            <h2 class="text-2xl font-bold text-white">Recommended for You</h2>
+            <span
+                class="bg-primary/10 text-primary text-[10px] font-black px-2 py-0.5 rounded border border-primary/20 uppercase tracking-tighter">AI
+                Curated</span>
+        </div>
+        <a class="text-slate-400 hover:text-primary text-sm font-medium transition-colors"
+            href="{% url 'dashboard' %}">View All</a>
+    </div>
+    <div class="flex gap-6 overflow-x-auto hide-scrollbar pb-8">
+        <!-- AI Recommended Card 1 -->
+        <a href="{% url 'content_detail' 2 %}" class="flex-none w-80 group cursor-pointer block">
+            <div class="relative aspect-video rounded-xl overflow-hidden ai-glow mb-4">
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                    data-alt="Cyberpunk city movie thumbnail"
+                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCRqhW5BZQdibQgyO2d0PPzE-sDL7x4HzxVWH9OKac0Nv29d3LSxVEmVgoDL4IQd2NNuflRMJxvo9DZjz1Oh1U4q2pESjwEILZ4h7qLxke7i5mru3Qjt7io_ex79Cz0s8ThWpyCTI14T78oRBP0fVgzSFK0YcqomcXF-TxREMXDTEDOMGtIHrTeU9-Q8dFHBCNkAjWQJkueNiL52nvGwVzHw6r6TsVXEslht1tVoBAJbtHfJvm-txuS-R4W85dZC_fVyZBFHkIqbNc')">
+                </div>
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-background-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <span class="material-symbols-outlined text-white text-5xl">play_circle</span>
+                </div>
+                <div class="absolute top-3 left-3 bg-primary text-white text-[10px] font-bold px-2 py-1 rounded">98%
+                    MATCH</div>
+            </div>
+            <div class="space-y-1">
+                <div class="flex justify-between items-start">
+                    <h3 class="font-bold text-slate-100 group-hover:text-primary transition-colors">Neon Protocol</h3>
+                    <span class="text-xs text-slate-500">2h 14m</span>
+                </div>
+                <p class="text-xs text-slate-400">Action • Sci-Fi • Cyberpunk</p>
+            </div>
+        </a>
+        <!-- AI Recommended Card 2 -->
+        <a href="{% url 'content_detail' 3 %}" class="flex-none w-80 group cursor-pointer block">
+            <div class="relative aspect-video rounded-xl overflow-hidden ai-glow mb-4">
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                    data-alt="Astronaut in orbit movie thumbnail"
+                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB1DGp7dPDqognKBRVS7iYcFVONc4cthV6PGtdul58JYXAbsSnOGGy8KyrHTnhE-R4xvwx41BAFMqr0sA9I_4zJAvyR6ZIIzZjLEWzn8CVVQzH9K507d1KQIBtZHqrOaKzEyy76xwD3fWA0dtfnnzjaKEh3vIOhNOq6ILQFcAHjXDJxCAPXr3ZF9wMMaG5qITRXbBLyAWeUy1eXQFD38kQMDpL98jQE019vlpmhOmpKIzO5fLhWCumu2OnDlQiHFP_GEGNk-bBDsnQ')">
+                </div>
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-background-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <span class="material-symbols-outlined text-white text-5xl">play_circle</span>
+                </div>
+                <div class="absolute top-3 left-3 bg-primary text-white text-[10px] font-bold px-2 py-1 rounded">96%
+                    MATCH</div>
+            </div>
+            <div class="space-y-1">
+                <div class="flex justify-between items-start">
+                    <h3 class="font-bold text-slate-100 group-hover:text-primary transition-colors">Event Horizon II
+                    </h3>
+                    <span class="text-xs text-slate-500">1h 58m</span>
+                </div>
+                <p class="text-xs text-slate-400">Thriller • Space • Mystery</p>
+            </div>
+        </a>
+        <!-- AI Recommended Card 3 -->
+        <a href="{% url 'content_detail' 4 %}" class="flex-none w-80 group cursor-pointer block">
+            <div class="relative aspect-video rounded-xl overflow-hidden ai-glow mb-4">
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                    data-alt="Classic film projector movie thumbnail"
+                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBi-mesf-c_XCRlGT5thKDxq5wqroAsMzGuPhYLYsTV1g1h_XwZhZY6cc4aPmiq8q4KErH3PJzJyqUMVII0EPUce_t6w5GeXVafr5rkD7IBgFcun8uqV7hb3lHhDJyaTXqhVD2GntQxQoNzxnvMpYeguF9ubnFtKefxPobd1gCdvl9ip-tRy2oaAUirfDDaZaG72aJodBGXdfglHUqORdXThZQR07HJktkeKZPt-CZLGvwxH0LeJE6tp4cQiMp888ECowGtv6HiKwc')">
+                </div>
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-background-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <span class="material-symbols-outlined text-white text-5xl">play_circle</span>
+                </div>
+                <div class="absolute top-3 left-3 bg-primary text-white text-[10px] font-bold px-2 py-1 rounded">92%
+                    MATCH</div>
+            </div>
+            <div class="space-y-1">
+                <div class="flex justify-between items-start">
+                    <h3 class="font-bold text-slate-100 group-hover:text-primary transition-colors">The Director's Cut
+                    </h3>
+                    <span class="text-xs text-slate-500">2h 45m</span>
+                </div>
+                <p class="text-xs text-slate-400">Drama • Historical • Art</p>
+            </div>
+        </a>
+        <!-- AI Recommended Card 4 -->
+        <a href="{% url 'content_detail' 5 %}" class="flex-none w-80 group cursor-pointer block">
+            <div class="relative aspect-video rounded-xl overflow-hidden ai-glow mb-4">
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                    data-alt="Abstract red digital waves movie thumbnail"
+                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBn_qBJq6lgo3gQbkKtjHELagqhK2umkE8VNpYxpZmheyzAdatyvid8SW8mxI7QZtsdM-b1dJpxadpQZe2vEBADiCnhvQIL4jzXW16GEZ_Yuo-pZRi6ZY3o2DwEm8KRdQzltpzAYg-nObBO7otfTGQpmNfdl3QcN7NDLcsssp5QiDsRkF5HnzKxtsmqORmO9k6Qbgdo5p7JrQqT0_LUDz3WdM3FlA3Ecghf7oEweQdhj6WWxOVipqWzLDPPtCx1I8zVO_Xlk_kuipY')">
+                </div>
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-background-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <span class="material-symbols-outlined text-white text-5xl">play_circle</span>
+                </div>
+                <div class="absolute top-3 left-3 bg-primary text-white text-[10px] font-bold px-2 py-1 rounded">89%
+                    MATCH</div>
+            </div>
+            <div class="space-y-1">
+                <div class="flex justify-between items-start">
+                    <h3 class="font-bold text-slate-100 group-hover:text-primary transition-colors">Digital Pulse</h3>
+                    <span class="text-xs text-slate-500">1h 30m</span>
+                </div>
+                <p class="text-xs text-slate-400">Documentary • Technology</p>
+            </div>
+        </a>
+    </div>
+</section>
+<!-- Trending Now (Vertical Grid on Tablet/Desktop) -->
+<section class="py-12 px-6 lg:px-12 bg-primary/5">
+    <h2 class="text-2xl font-bold text-white mb-8">Trending Now</h2>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+        <!-- Movie Card 1 -->
+        <a href="{% url 'content_detail' 6 %}" class="space-y-3 group cursor-pointer block">
+            <div class="relative aspect-[2/3] rounded-lg overflow-hidden">
+                <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700"
+                    data-alt="Deep ocean movie poster"
+                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB8Zxmw9yCa__UxLC1MrdxV9Ba8s7VfcBI-U4rf67iXN_9Bc5sDrCA152ldK1nS65ccuBtFUcO5_unNznHVki_yhVnJt-YoxYq4aliYbhogf7q8OBn4nfvEiNX3wn8i-3nr0__AL2tkPn87-RAnO0nP6FmSi98OArY5k4DKsf-bZ6sRHWjQx-ERJ2TrgEKZY4lwMp0-vml7zNsVovsTu_3vzguUfDuoyirox371WIAiceU-urOPTIbUen_rf96tFUSBFN13AcAYp48')">
+                </div>
+                <div class="absolute bottom-0 left-0 w-full p-2">
+                    <div class="w-full bg-slate-800/50 h-1 rounded-full overflow-hidden">
+                        <div class="bg-primary h-full w-[65%]"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-between items-center px-1">
+                <span class="text-xs font-bold text-slate-400">Action</span>
+                <div class="flex items-center gap-1 text-primary">
+                    <span class="material-symbols-outlined text-xs">star</span>
+                    <span class="text-xs font-bold">8.4</span>
+                </div>
+            </div>
+        </a>
+        <!-- Movie Card 2 -->
+        <a href="{% url 'content_detail' 7 %}" class="space-y-3 group cursor-pointer block">
+            <div class="relative aspect-[2/3] rounded-lg overflow-hidden">
+                <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700"
+                    data-alt="Cinematic sneaker product shot movie poster"
+                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAAaqyzLMKLPLJb4MW1bbIWCyOTQJSx6wAzgQBxSVWQ8OVRbpVWKywpcD1OWADWKjU37OY7yEtkICioECYyYuGSSH6sDfP_GUb8ots87N2BYa3HcDS7_-_8IMjScItTyzJuCsQ8NYs-QozC_eESvACvZ4qkhFFSlERPsNOIwo4hVrfjRI5WLqZ9Ws7zy_is70zNvz5hzyXtE45pPQJxny7lFOqNr_iToDdsvcomitBKOT2CITxM9HIC_eDi2hVUhNxbQMbDaUcw5qE')">
+                </div>
+                <div class="absolute bottom-0 left-0 w-full p-2">
+                    <div class="w-full bg-slate-800/50 h-1 rounded-full overflow-hidden">
+                        <div class="bg-primary h-full w-[10%]"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-between items-center px-1">
+                <span class="text-xs font-bold text-slate-400">Urban</span>
+                <div class="flex items-center gap-1 text-primary">
+                    <span class="material-symbols-outlined text-xs">star</span>
+                    <span class="text-xs font-bold">7.9</span>
+                </div>
+            </div>
+        </a>
+        <!-- Movie Card 3 -->
+        <a href="{% url 'content_detail' 8 %}" class="space-y-3 group cursor-pointer block">
+            <div class="relative aspect-[2/3] rounded-lg overflow-hidden">
+                <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700"
+                    data-alt="Magical forest movie poster"
+                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCFm9KwdYvx7OmUu_ZfBzYC9VJtVR1sryT9kALYd10Q2yFe2zcrWM3fGLGdZrskzulHMx4Wut8tGTx2S6T7i80hvotfIo8ae-YBSPe4vRaL9S0nbCvnX_qe_2tsKhOv4T0pDn82gRSs-P3_HCG8FNbgo2xaxoN4SYtY5I6mAyDtWmGA0E5g1UKJCHN9T_wCKTRBz_LRIGUTa5DzMqfdRhUdaHuObTrNNc6_gZXIQ9CF1G-6APvlJQ0vAA3RBhOf3ObuzSm2WxoXmNg')">
+                </div>
+                <div class="absolute bottom-0 left-0 w-full p-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div class="w-full bg-slate-800/50 h-1 rounded-full overflow-hidden">
+                        <div class="bg-primary h-full w-0"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-between items-center px-1">
+                <span class="text-xs font-bold text-slate-400">Fantasy</span>
+                <div class="flex items-center gap-1 text-primary">
+                    <span class="material-symbols-outlined text-xs">star</span>
+                    <span class="text-xs font-bold">9.1</span>
+                </div>
+            </div>
+        </a>
+        <!-- Movie Card 4 -->
+        <a href="{% url 'content_detail' 9 %}" class="space-y-3 group cursor-pointer block">
+            <div class="relative aspect-[2/3] rounded-lg overflow-hidden">
+                <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700"
+                    data-alt="Futuristic neon city movie poster"
+                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAaGQ4VsI2v0GB4X13BHgoezJGfrcu8l_WCRNKkMaGbhHN_TI-NOEW-U5YahF7Nmoj0_TvDAFR0pQ2ltzXrOdxbO-L4JEA82KIK94i01kQzjlaNy47SGwhO4aPD7Mhjkk3p8PavLl9O3z_6Cl0nRS_PFh0rBf_DryBaZQ086fQPTqRsjMcs7VHGahf1_uiNf-9dI8RKcrdgSz-gzAo01w4ZAo6982M-JWtfViB5K0_eTcWW0XO3vGe8QwAN_I85PsgAUGvAeu28i0Y')">
+                </div>
+                <div class="absolute bottom-0 left-0 w-full p-2">
+                    <div class="w-full bg-slate-800/50 h-1 rounded-full overflow-hidden">
+                        <div class="bg-primary h-full w-[88%]"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-between items-center px-1">
+                <span class="text-xs font-bold text-slate-400">Noir</span>
+                <div class="flex items-center gap-1 text-primary">
+                    <span class="material-symbols-outlined text-xs">star</span>
+                    <span class="text-xs font-bold">8.7</span>
+                </div>
+            </div>
+        </a>
+        <!-- Movie Card 5 -->
+        <a href="{% url 'content_detail' 10 %}" class="space-y-3 group cursor-pointer block">
+            <div class="relative aspect-[2/3] rounded-lg overflow-hidden">
+                <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700"
+                    data-alt="Vintage cinema camera movie poster"
+                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAWBBYdL5-nwCtKS7niCcj21r7dHRjbjtyMPwqF8eVNaSpsTj4t19QGSauUqr9nxBXghZutBams5qw6qtwB2gNVv6clg4BZC1gRxwE6JfBmBKZmcUTymwF95_dfQjawDH-Tno0ktNrlGYzNerS0CQqwhZqyAnBDGgJQo5tY2KKd40LLn4yv7pseFlcGfAODnmoGVcfAWHznNKZse4cs98XOUGokEBQQGw99npoIC4ltFcgx5hrJ8Q8VVJwzFm7gF750yxRHGuTQclI')">
+                </div>
+            </div>
+            <div class="flex justify-between items-center px-1">
+                <span class="text-xs font-bold text-slate-400">Retro</span>
+                <div class="flex items-center gap-1 text-primary">
+                    <span class="material-symbols-outlined text-xs">star</span>
+                    <span class="text-xs font-bold">7.2</span>
+                </div>
+            </div>
+        </a>
+        <!-- Movie Card 6 -->
+        <a href="{% url 'content_detail' 11 %}" class="space-y-3 group cursor-pointer block">
+            <div class="relative aspect-[2/3] rounded-lg overflow-hidden">
+                <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700"
+                    data-alt="Mountain landscape epic movie poster"
+                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC6icpZtpZEZiCIbebdWSTUFWEAhfMdnyDa_mtHsliwSIHzT2uNuzH1dV65nuwKInNT1yBJ9QaHFt0Q-uG-zamR0hyQ9h1rB9B0V--Gp_-wY2gK56kRWnj45SKR_3imDND256qf51zCDY8I-tT7s5hqapOcjCsB30rQo967rPFZeV8wpKTcs8QHoKQ4Lhuw9i6Efk4dBrpfkHUSXCkhi2hSLrxDiQNfkIs7Ff8iVXiyKXDR4eaax7GHkw-pLPaj0Bbp1p5-sKyn5gc')">
+                </div>
+            </div>
+            <div class="flex justify-between items-center px-1">
+                <span class="text-xs font-bold text-slate-400">Epic</span>
+                <div class="flex items-center gap-1 text-primary">
+                    <span class="material-symbols-outlined text-xs">star</span>
+                    <span class="text-xs font-bold">9.5</span>
+                </div>
+            </div>
+        </a>
+    </div>
+</section>
+<!-- Top Picks (12-column Grid) -->
+<section class="py-16 px-6 lg:px-12">
+    <h2 class="text-2xl font-bold text-white mb-8">AI Top Picks</h2>
+    <div class="grid grid-cols-12 gap-6">
+        <!-- Large Feature Card -->
+        <a href="{% url 'content_detail' 12 %}"
+            class="block col-span-12 lg:col-span-8 relative group cursor-pointer h-[400px] rounded-2xl overflow-hidden border border-white/5">
+            <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-[2s]"
+                data-alt="Abstract colorful light streaks movie scene"
+                style="background-image: linear-gradient(to top, rgba(18,8,8,0.9) 0%, transparent 60%), url('https://lh3.googleusercontent.com/aida-public/AB6AXuB73YaLJrUzr60f5yOdWrXYSZ2HJXu-6R_Hk_6a7PqV2OcmEZG0KFndyJ5AbLodpSdiGHw0Nvo7dAMjgePNUYFKstFVMA74phDvfsGdhkvhOYJWCe6LClFHmeH6ky-xEJbFJ5Z9F_RZfEXnwZjkR2z3PoozTz_gtajuJd4_0fqLv74f1HDw-UF3V7XbTTq1cvWIoB1NlkWDydrA4jxMHkDTmLmpi0niLqAuoa4VT88htjy_uSEJxqcz0jaDdfNBwiFR_w01ONN5K-g')">
+            </div>
+            <div class="absolute bottom-0 left-0 p-8 w-full">
+                <div class="flex items-center gap-4 mb-3">
+                    <span class="bg-primary text-white text-[10px] font-black px-3 py-1 rounded-full uppercase">Editor's
+                        Choice</span>
+                    <div class="flex items-center gap-1 text-slate-300 text-sm">
+                        <span class="material-symbols-outlined text-lg">schedule</span>
+                        2h 20m
+                    </div>
+                </div>
+                <h3 class="text-3xl font-black text-white mb-2">CHROMATIC DREAMS</h3>
+                <p class="text-slate-300 max-w-lg mb-6 line-clamp-2">A visual symphony exploring the subconscious minds
+                    of artificial entities. Ranked #1 for visual aesthetics this week.</p>
+                <button
+                    class="bg-primary text-white px-6 py-2.5 rounded-lg font-bold text-sm hover:bg-primary/90 transition-colors">Watch
+                    Trailler</button>
+            </div>
+        </a>
+        <!-- Side Pick 1 -->
+        <a href="{% url 'content_detail' 13 %}"
+            class="block col-span-12 md:col-span-6 lg:col-span-4 group cursor-pointer relative rounded-2xl overflow-hidden border border-white/5 h-[188px]">
+            <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700"
+                data-alt="Global network planet earth movie scene"
+                style="background-image: linear-gradient(to top, rgba(18,8,8,0.9) 0%, transparent 80%), url('https://lh3.googleusercontent.com/aida-public/AB6AXuBFtSw2L_PnPvvkgreNa2iDnPUct95N3C5GrIa43et9DPue3k9JdN2WguKUavgvMbNoUSm0iLG3MX31xWpgAC3vvnm3EMNv4efg1nJyP9u8itK-kqlSY0fysx0Wc4ADaX2KHk6n1aPrS9WnNM5jXGnTXbkxNtOOBP9FF4dYQGYrzURu76XRA7da2uUd0XbtBEqCjyH2KDqni9Je2rJyz7E90L2GVwHbYNVXScS-zZUQ9jsyCaEJbGqixNa5DszAZAbO3rd63lU5nTk')">
+            </div>
+            <div class="absolute bottom-4 left-4">
+                <h4 class="text-white font-bold text-lg leading-tight">THE GRID</h4>
+                <p class="text-slate-400 text-xs uppercase font-medium">Documentary Series</p>
+            </div>
+        </a>
+        <!-- Side Pick 2 -->
+        <a href="{% url 'content_detail' 14 %}"
+            class="block col-span-12 md:col-span-6 lg:col-span-4 group cursor-pointer relative rounded-2xl overflow-hidden border border-white/5 h-[188px]">
+            <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-700"
+                data-alt="Technological abstract dark movie scene"
+                style="background-image: linear-gradient(to top, rgba(18,8,8,0.9) 0%, transparent 80%), url('https://lh3.googleusercontent.com/aida-public/AB6AXuBAw_DQuyyiB_o_2T74w95tm66OoKG75h42o8Y8krPTG5e-CqTuWqWaHdyRiH8Xqoop6MbLtzjj9bgP8uSnwBlyldBStGoMgS6qcU5xgd5btug7bVRoamqOH12frr8OPkXkgbgq_2NVmEGhfNIxjcA-6_dZc5KLyVenkgP3kGtCI8XGE86x-mgV680vUbSAcWlDgP4g9n5ZM8UgE6fpO2zJrsSFq8K3f-CasYUNEBwScdQjGNP_eqUf2J2fVNoNCpDUZlAnSoQagiw')">
+            </div>
+            <div class="absolute bottom-4 left-4">
+                <h4 class="text-white font-bold text-lg leading-tight">OBLIVION CORE</h4>
+                <p class="text-slate-400 text-xs uppercase font-medium">Sci-Fi Horror</p>
+            </div>
+        </a>
+    </div>
+</section>
+{% endblock content %}

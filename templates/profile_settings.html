@@ -1,0 +1,223 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #3d2222;
+        border-radius: 10px;
+    }
+</style>
+<div class="flex h-[calc(100vh-5rem)] overflow-hidden w-full">
+    <!-- Side Navigation -->
+    <aside
+        class="w-72 bg-background-light dark:bg-card-dark border-r border-slate-200 dark:border-border-dark flex flex-col flex-shrink-0">
+        <div class="p-6 flex items-center gap-3">
+            <div class="bg-primary size-10 rounded-lg flex items-center justify-center text-white">
+                <span class="material-symbols-outlined">movie_filter</span>
+            </div>
+            <div>
+                <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">SmartRec</h1>
+                <p class="text-xs text-slate-500 dark:text-primary/70 uppercase tracking-widest font-bold">Admin Console
+                </p>
+            </div>
+        </div>
+        <nav class="flex-1 px-4 space-y-2 mt-4">
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl bg-primary text-white transition-all" href="#">
+                <span class="material-symbols-outlined">person</span>
+                <span class="font-medium">Account</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-primary/10 hover:text-primary transition-all"
+                href="{% url 'onboarding' %}">
+                <span class="material-symbols-outlined">favorite</span>
+                <span class="font-medium">Preferences (Onboarding)</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-primary/10 hover:text-primary transition-all"
+                href="#">
+                <span class="material-symbols-outlined">notifications</span>
+                <span class="font-medium">Notifications</span>
+            </a>
+            <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-primary/10 hover:text-primary transition-all"
+                href="#">
+                <span class="material-symbols-outlined">lock</span>
+                <span class="font-medium">Security</span>
+            </a>
+            <div class="pt-4 mt-4 border-t border-slate-200 dark:border-border-dark">
+                <a class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-primary/10 hover:text-primary transition-all"
+                    href="#">
+                    <span class="material-symbols-outlined">help</span>
+                    <span class="font-medium">Help Center</span>
+                </a>
+            </div>
+        </nav>
+        <div class="p-4 mt-auto">
+            <div class="bg-slate-100 dark:bg-background-dark/50 rounded-xl p-4 flex items-center gap-3">
+                <div
+                    class="size-10 rounded-full bg-primary/20 flex items-center justify-center text-primary overflow-hidden">
+                    <div class="w-full h-full bg-cover bg-center" data-alt="User profile avatar placeholder"
+                        style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAGto3sX6UTPhJRLnmNm4iQnl5j3xc3WuD6EATVzN8xEXge82EPSSYJuGhgVHezQ7SJ5_cOmNNqKcgUkwkhhXlNkIL5U2wDeBe2Gv8KzhIPybPSdPt2dghNVkYXWC3QD6E8F-cKc2N_obX2VAc07r3BMk_KcdH5tLqjCdqD8Di7GRkmHUkCBDvXTLm74MPI8GHgoh4O4_E4HF71tVkuAr02OchrVDxuHHSR0QwxRh6BRg-1rpgYg8awizfIMVoKp1xNvRfre-5bqqE')">
+                    </div>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="text-sm font-bold truncate">Alex Rivera</p>
+                    <p class="text-xs text-slate-500 truncate">Premium Member</p>
+                </div>
+                <button class="text-slate-400 hover:text-primary">
+                    <span class="material-symbols-outlined text-xl">logout</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+    <!-- Main Content Area -->
+    <main class="flex-1 overflow-y-auto custom-scrollbar bg-background-light dark:bg-background-dark">
+        <div class="max-w-4xl mx-auto px-8 py-12">
+            <!-- Header -->
+            <div class="mb-12">
+                <h2 class="text-4xl font-black text-slate-900 dark:text-slate-100 mb-2">Profile Settings</h2>
+                <p class="text-slate-500 dark:text-slate-400 text-lg">Personalize your cinematic experience and manage
+                    your data.</p>
+            </div>
+            <div class="space-y-12">
+                <!-- Account Information Section -->
+                <section>
+                    <div class="flex items-center gap-2 mb-6 border-b border-slate-200 dark:border-border-dark pb-4">
+                        <span class="material-symbols-outlined text-primary">badge</span>
+                        <h3 class="text-xl font-bold">Account Information</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm font-medium text-slate-600 dark:text-slate-400">First Name</label>
+                            <input
+                                class="w-full bg-slate-50 dark:bg-card-dark border-slate-200 dark:border-border-dark rounded-xl focus:ring-primary focus:border-primary text-slate-900 dark:text-slate-100 p-3"
+                                type="text" value="Alex" />
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm font-medium text-slate-600 dark:text-slate-400">Last Name</label>
+                            <input
+                                class="w-full bg-slate-50 dark:bg-card-dark border-slate-200 dark:border-border-dark rounded-xl focus:ring-primary focus:border-primary text-slate-900 dark:text-slate-100 p-3"
+                                type="text" value="Rivera" />
+                        </div>
+                        <div class="flex flex-col gap-2 md:col-span-2">
+                            <label class="text-sm font-medium text-slate-600 dark:text-slate-400">Email Address</label>
+                            <input
+                                class="w-full bg-slate-50 dark:bg-card-dark border-slate-200 dark:border-border-dark rounded-xl focus:ring-primary focus:border-primary text-slate-900 dark:text-slate-100 p-3"
+                                type="email" value="alex.rivera@example.com" />
+                        </div>
+                    </div>
+                </section>
+                <!-- Preferences Section -->
+                <section>
+                    <div class="flex items-center gap-2 mb-6 border-b border-slate-200 dark:border-border-dark pb-4">
+                        <span class="material-symbols-outlined text-primary">movie</span>
+                        <h3 class="text-xl font-bold">Content Preferences</h3>
+                    </div>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">Select your favorite genres to improve
+                        our AI recommendations. <a href="{% url 'onboarding' %}"
+                            class="text-primary hover:underline">Launch Onboarding</a></p>
+                    <div class="flex flex-wrap gap-3">
+                        <button
+                            class="px-5 py-2 rounded-full border border-primary bg-primary/20 text-primary font-medium">Sci-Fi</button>
+                        <button
+                            class="px-5 py-2 rounded-full border border-primary bg-primary text-white font-medium">Thriller</button>
+                        <button
+                            class="px-5 py-2 rounded-full border border-slate-200 dark:border-border-dark hover:border-primary transition-colors font-medium">Documentary</button>
+                        <button
+                            class="px-5 py-2 rounded-full border border-primary bg-primary/20 text-primary font-medium">Cyberpunk</button>
+                        <button
+                            class="px-5 py-2 rounded-full border border-slate-200 dark:border-border-dark hover:border-primary transition-colors font-medium">Horror</button>
+                        <button
+                            class="px-5 py-2 rounded-full border border-slate-200 dark:border-border-dark hover:border-primary transition-colors font-medium">Comedy</button>
+                        <button
+                            class="px-5 py-2 rounded-full border border-primary bg-primary/20 text-primary font-medium">Action</button>
+                        <button
+                            class="px-5 py-2 rounded-full border border-slate-200 dark:border-border-dark hover:border-primary transition-colors font-medium">Anime</button>
+                        <button
+                            class="px-5 py-2 rounded-full border border-slate-200 dark:border-border-dark hover:border-primary transition-colors font-medium">Noir</button>
+                    </div>
+                </section>
+                <!-- Notification Settings Section -->
+                <section>
+                    <div class="flex items-center gap-2 mb-6 border-b border-slate-200 dark:border-border-dark pb-4">
+                        <span class="material-symbols-outlined text-primary">notifications_active</span>
+                        <h3 class="text-xl font-bold">Notifications</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-4 bg-slate-50 dark:bg-card-dark rounded-xl">
+                            <div>
+                                <p class="font-bold">New Release Alerts</p>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Get notified when movies in your
+                                    favorite genres are released.</p>
+                            </div>
+                            <div class="relative inline-flex items-center cursor-pointer">
+                                <input checked="" class="sr-only peer" type="checkbox" />
+                                <div
+                                    class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-background-dark peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-slate-50 dark:bg-card-dark rounded-xl">
+                            <div>
+                                <p class="font-bold">Personalized Weekly Digest</p>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">A weekly email with top picks
+                                    curated just for you.</p>
+                            </div>
+                            <div class="relative inline-flex items-center cursor-pointer">
+                                <input class="sr-only peer" type="checkbox" />
+                                <div
+                                    class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer dark:bg-background-dark peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Password Update Section -->
+                <section>
+                    <div class="flex items-center gap-2 mb-6 border-b border-slate-200 dark:border-border-dark pb-4">
+                        <span class="material-symbols-outlined text-primary">lock_reset</span>
+                        <h3 class="text-xl font-bold">Update Password</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="flex flex-col gap-2 md:col-span-2">
+                            <label class="text-sm font-medium text-slate-600 dark:text-slate-400">Current
+                                Password</label>
+                            <input
+                                class="w-full bg-slate-50 dark:bg-card-dark border-slate-200 dark:border-border-dark rounded-xl focus:ring-primary focus:border-primary text-slate-900 dark:text-slate-100 p-3"
+                                placeholder="••••••••" type="password" />
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm font-medium text-slate-600 dark:text-slate-400">New Password</label>
+                            <input
+                                class="w-full bg-slate-50 dark:bg-card-dark border-slate-200 dark:border-border-dark rounded-xl focus:ring-primary focus:border-primary text-slate-900 dark:text-slate-100 p-3"
+                                placeholder="New Password" type="password" />
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <label class="text-sm font-medium text-slate-600 dark:text-slate-400">Confirm New
+                                Password</label>
+                            <input
+                                class="w-full bg-slate-50 dark:bg-card-dark border-slate-200 dark:border-border-dark rounded-xl focus:ring-primary focus:border-primary text-slate-900 dark:text-slate-100 p-3"
+                                placeholder="Confirm Password" type="password" />
+                        </div>
+                    </div>
+                </section>
+                <!-- Form Actions -->
+                <div class="flex justify-end gap-4 pt-8 border-t border-slate-200 dark:border-border-dark">
+                    <button
+                        class="px-8 py-3 rounded-xl border border-slate-200 dark:border-border-dark font-bold hover:bg-slate-100 dark:hover:bg-card-dark transition-colors">Discard
+                        Changes</button>
+                    <button
+                        class="px-10 py-3 rounded-xl bg-primary text-white font-bold hover:bg-primary/90 shadow-lg shadow-primary/20 transition-all">Save
+                        Profile Settings</button>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock content %}

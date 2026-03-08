@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div
+    class="relative flex min-h-[calc(100vh-5rem)] w-full flex-col overflow-hidden items-center justify-center p-6 py-12 z-10">
+    <main class="mx-auto flex w-full max-w-[1200px] flex-col relative z-20">
+        <!-- Header Text -->
+        <div class="mb-8">
+            <h1 class="text-4xl lg:text-5xl font-black leading-tight tracking-tight text-slate-900 dark:text-white">Tell
+                us what you love</h1>
+            <p class="mt-3 text-slate-600 dark:text-primary/60 text-lg max-w-2xl">Select 3 or more genres to personalize
+                your cinematic experience.</p>
+        </div>
+        <!-- Genre Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4 mb-10">
+            <!-- Selected Card -->
+            <div
+                class="group relative cursor-pointer overflow-hidden rounded-xl aspect-[3/4] border-2 border-primary ring-4 ring-primary/20 shadow-[0_0_20px_rgba(244,37,37,0.3)]">
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                    data-alt="Futuristic sci-fi city with neon lights"
+                    style="background-image: linear-gradient(to bottom, rgba(34, 16, 16, 0.2), rgba(34, 16, 16, 0.9)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuAPkh7QH4lcfkvZBuI8WDs7lYP1DhMktz6MQnkvKecA-iSkyCvqFz8OR7XsngYzSSvUSfG4AW55Qg9pYVYT4ac2H72Bhi9XbCDPXy47FXY9jHMYW_wYJ3mhsCIAZ_eJcEwzJa8Di1PPlWXp-Anh0PWN2JBQ4ylAzZ7tpMzG8O_vcAGwKN3NPRBG5iZRM4fyKzGX27ef00LCpCrHGUCtjjwsylNhiKTN6nCo7dN5oEUtB5q17pF-PkwVRBeg9Rk6hz6tWrDTkAInzGg')">
+                </div>
+                <div class="absolute bottom-4 left-4 right-4 flex flex-col gap-1">
+                    <span class="text-white text-lg font-bold">Sci-Fi</span>
+                    <span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+                </div>
+            </div>
+            <!-- Unselected Cards -->
+            <div
+                class="group relative cursor-pointer overflow-hidden rounded-xl aspect-[3/4] border-2 border-transparent hover:border-primary/50 transition-all">
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                    data-alt="Dark silhouette in a mysterious hallway"
+                    style="background-image: linear-gradient(to bottom, rgba(34, 16, 16, 0.2), rgba(34, 16, 16, 0.9)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuBuEL6LGSglIcrs5NLNIy90Aq-SwGugdwKV8NfNEkydlzoeuHl0R_aTm8aKntMhB4lnFv41Z0yjo5K0pEArMHPFBpYyNxMcUT9iSUclotMYJoFYVlC38mZfySS5dC4Fau4BNKswmekJpDK5K3mADJ-QzK_2qRKgmLT1FsjKsJaor4r4cOVV3D6_JGGkFQUM6WtqAMT5H7TiGSKuMafKBSkFh1kVgHlT2RODEfiiKFKVH4avEJTuoeOiD7AwFPH4jOvUEE-tSyVlSJA')">
+                </div>
+                <div class="absolute bottom-4 left-4 text-white text-lg font-bold">Thriller</div>
+            </div>
+            <div
+                class="group relative cursor-pointer overflow-hidden rounded-xl aspect-[3/4] border-2 border-transparent hover:border-primary/50 transition-all">
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                    data-alt="Nature landscape from a documentary film"
+                    style="background-image: linear-gradient(to bottom, rgba(34, 16, 16, 0.2), rgba(34, 16, 16, 0.9)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuDSQGgCHHNg-Acd61Os04ByyYbIKBQxPQzV9262aC2CogjHaoKJ95BxmNc6hpd2eQD5xCoCitYgQYfSJ05qm6y7ZnDxFOGsY5bF1tFN9A9Hpz1Y2rJPztY4Uq8VIzXkmjUucpZJlmrduwn0s_xX7I_78RDgJFQpN82Bxla2NFc9IdszKbIrsCq5Jff3VuKhvWevtGYT2_y1iOXj2mKr9jzxPd5qRRj6Os0P0j-TUjo1R-k0fqDHFsqK6xFKooOym9JCnPhHDSWiLoI')">
+                </div>
+                <div class="absolute bottom-4 left-4 text-white text-lg font-bold">Documentary</div>
+            </div>
+            <div
+                class="group relative cursor-pointer overflow-hidden rounded-xl aspect-[3/4] border-2 border-primary ring-4 ring-primary/20 shadow-[0_0_20px_rgba(244,37,37,0.3)]">
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                    data-alt="Vibrant anime character art background"
+                    style="background-image: linear-gradient(to bottom, rgba(34, 16, 16, 0.2), rgba(34, 16, 16, 0.9)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuD3F6eGb7j00QrQtRuEtah6xdXOEbMK4MrtdLA1UgU14JVEkuTgHn4yTAPVuuCAD9igdHV067fqsggqwDRAJ1pEHXX0akYKTk8Ss8kq5kJhA5QEEP54DEhOGes5Ng5OBLjOgXUYTU0YN1nQ6SwhvTbJzcj2Iq8iMzUaLOiPqZZiugoQ3S2hSVj0CC2OWQKnxGpoxY_VElER_TU37vawuDVcdBfz_yV_HWOKPKoje0uw6oHa4PtsH3CETtEcYZU5352iRtpcaxBJweQ')">
+                </div>
+                <div class="absolute bottom-4 left-4 right-4 flex flex-col gap-1">
+                    <span class="text-white text-lg font-bold">Anime</span>
+                    <span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+                </div>
+            </div>
+            <div
+                class="group relative cursor-pointer overflow-hidden rounded-xl aspect-[3/4] border-2 border-transparent hover:border-primary/50 transition-all">
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                    data-alt="Black and white detective noir scene"
+                    style="background-image: linear-gradient(to bottom, rgba(34, 16, 16, 0.2), rgba(34, 16, 16, 0.9)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuDxeQm_wURPcHWRM47qAjMxTVjVxk7OKH9Mof1gc8QIDMzFxSZaPGeKudPvNW3_Yf9GFX9rT9mP-w08q1PMi3NmUlAuTwscSUcQXG_fvcdum9f6t8OVNeSWvG_gyTN4B2627A6ANd3g-mdjp235mopqME_E2mm75oPf71oKFjD9C_qegyolVVQn4a7y44Cahz_ObCLh9GTSiXlROi5fen2c1iMmJkU6gPCzjNMjYXH3ZmdZgONrwOIwKu3odnyvHMNf21UGqmpC1dE')">
+                </div>
+                <div class="absolute bottom-4 left-4 text-white text-lg font-bold">Noir</div>
+            </div>
+            <div
+                class="group relative cursor-pointer overflow-hidden rounded-xl aspect-[3/4] border-2 border-transparent hover:border-primary/50 transition-all">
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                    data-alt="Cyberpunk city with red and blue lights"
+                    style="background-image: linear-gradient(to bottom, rgba(34, 16, 16, 0.2), rgba(34, 16, 16, 0.9)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuDG1WILAxtFrWpeX9N3LULrAw_146clXHPoCf22q-bhagr1j5s1pJEhRdMTqVUBHhefaHht_CRG7E1zDYZGQdww9n2uq3PGQycYV7w316IqC5-qyzx5kIn6fz_7gIYhBMW4TqXjBXrMXhZ-VBcw0VNDcvAvuHMhneyKSFsiuTxOEOt_FuP63ug0uiBWMDgL-KfURz-7bGcZrSff6ThSuW01laj9BvDpDzGT9ZzoEx5XUyMZ0NiEigAMUSBnTTXuSPMjKP7LVyxdpKw')">
+                </div>
+                <div class="absolute bottom-4 left-4 text-white text-lg font-bold">Cyberpunk</div>
+            </div>
+            <div
+                class="group relative cursor-pointer overflow-hidden rounded-xl aspect-[3/4] border-2 border-transparent hover:border-primary/50 transition-all">
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                    data-alt="Cinematic frame from a drama movie"
+                    style="background-image: linear-gradient(to bottom, rgba(34, 16, 16, 0.2), rgba(34, 16, 16, 0.9)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuCztk0A3dMIcBSBdUqh6tUOdPaxFnYgA055QHw4VxAsp_V95mHpBtHdg2IVpgZvAm_-KWH7D13G5oPy5xvdw9S-cADbDnsUyN4O5INV4CRCVPlAKjwx15wOk-d01VnXbMFTwVnmt8Z-SvE4uFcniiE7CrBgkOONDDfmuVk-wsbgG0DCJnK0a0NLKlHA0KRa53ynrR8Z7bOvVnzCFSYaRGL0tRmW0Kj8pqc2crLtvYZUUwwJU9rSB8stpVgo879MvOMWppdWqEhXiiw')">
+                </div>
+                <div class="absolute bottom-4 left-4 text-white text-lg font-bold">Drama</div>
+            </div>
+            <div
+                class="group relative cursor-pointer overflow-hidden rounded-xl aspect-[3/4] border-2 border-transparent hover:border-primary/50 transition-all">
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                    data-alt="Retro horror movie aesthetic background"
+                    style="background-image: linear-gradient(to bottom, rgba(34, 16, 16, 0.2), rgba(34, 16, 16, 0.9)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuC0TjMoIcQqlNr5WT3M-0KC1eaHt3NXwvmBwY6Iac39YXMHQZcRVUhxeO1lvcfernkzPnTfpd7-tLgU5KMXHEi9NOYdSXoJue_l68zxqOVpiPlsEI5SeHx3KguyDJSwKRywZivzPBG2do6OPxneTkdcLzLajKp02ATx1t8Oa0pg7xG5YFdLClLe5tenN6qMdQRfREQioOqGWIhPIhbvL5kwrwSFFsuTmOadD1SFXdSoff1yn9zQqKqVum5QWsel0p5e2WcjmHGtLOc')">
+                </div>
+                <div class="absolute bottom-4 left-4 text-white text-lg font-bold">Horror</div>
+            </div>
+            <div
+                class="group relative cursor-pointer overflow-hidden rounded-xl aspect-[3/4] border-2 border-transparent hover:border-primary/50 transition-all">
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                    data-alt="Classic cinema theater with red seats"
+                    style="background-image: linear-gradient(to bottom, rgba(34, 16, 16, 0.2), rgba(34, 16, 16, 0.9)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuDW7wgeUQHxxrF-63RvBCkwSn9t1wnHnt8sHFKEaB32Bcg8jZcZZTGz1Z-n8M2DMeD8fEFUeE95_HLLzwM8D64pdF-IodZSA0akln2q5GLzwjmKmtjrLgFa8apAAGOElpAlEb9wwVHxJbLpWAhTQiHy8v9z4CZv9OsKCffo3zH9YEEp8hpn-eLj6wtRyiLh9v6wWPSmqJy_AiaT5uymSskFnDhL4ZSjyU91honDmM8ZgeGf-cM1vmhi68QbsDTeCuKXhbs_5Ah7690')">
+                </div>
+                <div class="absolute bottom-4 left-4 text-white text-lg font-bold">Classic</div>
+            </div>
+            <div
+                class="group relative cursor-pointer overflow-hidden rounded-xl aspect-[3/4] border-2 border-transparent hover:border-primary/50 transition-all">
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                    data-alt="Action movie explosion abstract pattern"
+                    style="background-image: linear-gradient(to bottom, rgba(34, 16, 16, 0.2), rgba(34, 16, 16, 0.9)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuAt3XOvxu80YddsK8KbV8r50FHkXt8NCBjK5MTLLYqwdAaTDTAW2y4gtFrHmXvnCdPVowFHYz_3z453jfJI5g4s-7_DkBpuiL2lJ0zfG1cVu03vK5Fq-tQPu76ok6GF9hCj33EyiNLJLLZopOqboQYex_GY0kCX4KH83dQXTUr0O3ngb48GgtMiXgpdQk92datzr0eOyRSgJLRig-dfGnwoysBE5DNfhZX06j4eoXGe81B8_4isVNSXzP3NNRjpA19FQdI-StesHZ0')">
+                </div>
+                <div class="absolute bottom-4 left-4 text-white text-lg font-bold">Action</div>
+            </div>
+            <div
+                class="group relative cursor-pointer overflow-hidden rounded-xl aspect-[3/4] border-2 border-transparent hover:border-primary/50 transition-all">
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                    data-alt="Acoustic guitar in warm lighting"
+                    style="background-image: linear-gradient(to bottom, rgba(34, 16, 16, 0.2), rgba(34, 16, 16, 0.9)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuB8ce5ChQWa4fXAezAOpKQzb42eSPUKnDmO8X8y3saCba4jYitZ26YJ18i8zl5UjcE6t4Y0ZhO83xJD_9U7zT-i8x_ZkFCwnjCKag4i5-432AvVCNxyspusEjjNQf9gSpVfN314S-IvjOWUSb1TsQo1ZCf9-T6KYJVFvYzAj6bHbzmIiArPIX_Yv6ZwUryfsp_dEpEyGLH13VxXYyy5trebka__fHcg1qNx_UkznCmBAV32SHqU8PPb-zcQAtqH96bRzw5hx5hJDoQ')">
+                </div>
+                <div class="absolute bottom-4 left-4 text-white text-lg font-bold">Indie</div>
+            </div>
+            <div
+                class="group relative cursor-pointer overflow-hidden rounded-xl aspect-[3/4] border-2 border-transparent hover:border-primary/50 transition-all">
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
+                    data-alt="Abstract mystical fantasy forest background"
+                    style="background-image: linear-gradient(to bottom, rgba(34, 16, 16, 0.2), rgba(34, 16, 16, 0.9)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuC0V32baBuNaaiY0kCCBwTxDVXtblMlqiySBJUPlJQ7eqTEblLRO1zyFf3fYiIMe8yAS4DkRL4qwEblf7sNnLZqkkZGsY_vj3StVBZjWo9ExKr_4HrOVL3whdnDbD4VLdrMXkSvwMPksShg7WBh5dsPK-5a8bzkF9Wtqre1K-dTc93Tp76A2RvJ0fCDkQ9rW6rs2c1vvYhsI_0QR0_ibHYxGKhKu4UIa7inhA366J3LbJ2dcjXAlLaSXy4qZ8pYN93oL0T9pi4jyjQ')">
+                </div>
+                <div class="absolute bottom-4 left-4 text-white text-lg font-bold">Fantasy</div>
+            </div>
+        </div>
+        <!-- Progress and Actions -->
+        <div class="mt-auto border-t border-primary/10 pt-8 pb-10">
+            <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+                <div class="flex-1 max-w-md">
+                    <div class="flex justify-between items-end mb-2">
+                        <span class="text-slate-900 dark:text-white font-medium">Selection progress</span>
+                        <span class="text-primary font-bold">2/3</span>
+                    </div>
+                    <div class="h-2 w-full bg-primary/10 rounded-full overflow-hidden">
+                        <div class="h-full bg-primary w-[66%] transition-all"></div>
+                    </div>
+                    <p class="mt-2 text-sm text-slate-500 dark:text-primary/40">Select at least 1 more genre to continue
+                    </p>
+                </div>
+                <div class="flex gap-4">
+                    <a href="{% url 'dashboard' %}"
+                        class="px-8 py-3 rounded-lg border-2 border-primary/20 text-slate-700 dark:text-slate-300 font-bold hover:bg-primary/5 transition-colors">
+                        Skip
+                    </a>
+                    <!-- Disabled state for continue button -->
+                    <button
+                        class="px-12 py-3 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-400 dark:text-slate-600 font-bold cursor-not-allowed min-w-[160px]">
+                        Continue
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Decorative Background Elements -->
+    <div
+        class="fixed top-[30%] right-[-10%] w-[40%] h-[40%] bg-primary/5 blur-[120px] rounded-full pointer-events-none -z-10">
+    </div>
+    <div
+        class="fixed bottom-[-10%] left-[-10%] w-[30%] h-[30%] bg-primary/5 blur-[100px] rounded-full pointer-events-none -z-10">
+    </div>
+</div>
+{% endblock content %}

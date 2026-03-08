@@ -1,0 +1,72 @@
+Folder PATH listing
+Volume serial number is A61A-AE6E
+C:.
+|   copy_templates.py
+|   db.sqlite3
+|   download_html.py
+|   manage.py
+|   structure.txt
+|   test_routes.py
+|   
++---core
+|   |   admin.py
+|   |   apps.py
+|   |   models.py
+|   |   tests.py
+|   |   urls.py
+|   |   views.py
+|   |   __init__.py
+|   |   
+|   +---migrations
+|   |   |   __init__.py
+|   |   |   
+|   |   \---__pycache__
+|   |           __init__.cpython-312.pyc
+|   |           
+|   \---__pycache__
+|           admin.cpython-312.pyc
+|           apps.cpython-312.pyc
+|           models.cpython-312.pyc
+|           urls.cpython-312.pyc
+|           views.cpython-312.pyc
+|           __init__.cpython-312.pyc
+|           
++---smartrec_project
+|   |   asgi.py
+|   |   settings.py
+|   |   urls.py
+|   |   wsgi.py
+|   |   __init__.py
+|   |   
+|   \---__pycache__
+|           settings.cpython-312.pyc
+|           urls.cpython-312.pyc
+|           wsgi.cpython-312.pyc
+|           __init__.cpython-312.pyc
+|           
++---static
+|   +---css
+|   \---img
+\---templates
+        admin_analytics.html
+        admin_analytics_raw.html
+        base.html
+        content_detail.html
+        content_detail_raw.html
+        dashboard.html
+        dashboard_raw.html
+        error_404.html
+        error_404_raw.html
+        landing.html
+        landing_raw.html
+        login.html
+        login_raw.html
+        onboarding.html
+        onboarding_raw.html
+        profile_settings.html
+        profile_settings_raw.html
+        register.html
+        register_raw.html
+        trending.html
+        trending_raw.html
+        

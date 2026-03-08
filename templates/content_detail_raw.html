@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SmartRec - Content Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f42525",
+                        "background-light": "#f8f5f5",
+                        "background-dark": "#221010",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 selection:bg-primary selection:text-white">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Navigation -->
+<header class="fixed top-0 z-50 w-full border-b border-primary/10 bg-background-dark/80 backdrop-blur-md px-6 lg:px-20 py-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center size-10 rounded-lg bg-primary text-white">
+<span class="material-symbols-outlined">database</span>
+</div>
+<h2 class="text-xl font-bold tracking-tight">SmartRec</h2>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Home</a>
+<a class="text-sm font-medium text-primary border-b-2 border-primary" href="#">Movies</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">TV Shows</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">My List</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center size-10 rounded-full hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+<div class="size-10 rounded-full border-2 border-primary/30 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="User profile avatar smiling person" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDw1VG7VWZeBKqByFRFrxr3D7rS133yBWvsEfGSCKAPJ-sp2suChnV55gJvL8BZ_EVGT4cGKwTZ__OfhuQE_PbR0d6q3Hsyc_Nquotk64xQgGbpxVTOi0LI16pIwKEtI4CGjGlhoEbAqpZz5oMdHciodXnrP5iFOGD3s6FAUkCxyxBHxQer8hPBVXoTA6zVKnC4EEZz-mnuTVMCeatENnLaAl8g_fXAIrF7bxKhdDirRcumIdCghwztuISiu0QI2IQC_Zt632roH8g"/>
+</div>
+</div>
+</header>
+<!-- Main Hero Section -->
+<main class="relative flex-1 flex flex-col pt-16">
+<!-- Cinematic Background -->
+<div class="absolute inset-0 h-[85vh] w-full">
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-background-dark/40 to-transparent z-10"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-background-dark via-background-dark/20 to-transparent z-10"></div>
+<img class="w-full h-full object-cover" data-alt="Cinematic space background with vibrant nebulae" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlHdfKo4Yk5-2hXqsgmf2s7fPHcAVwuTuOlTfj4UuR74qYabHJRqfxxIRzlSG_kDxJtMw7EI6HR5qk7LqGBeGZFOkgz3B93bhxDRs_B5ZlqTZvctJTmD9zRVuDiSfOGhE0fqsPXmfVfauQXadhVO63l_REybNgRXvmgpzCC4CeVKdDdFWzqcHDdAiNQdArKU0uqMddaINaEu2G68ryYwU5gxQfXk-2SgzwqA0b_hxom53bSZBqFDgCCO8akSKDBG6kDefJTL5VbSg"/>
+</div>
+<!-- Content Details -->
+<div class="relative z-20 px-6 lg:px-20 mt-[35vh] lg:mt-[40vh] max-w-4xl">
+<!-- AI Recommendation Label -->
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/20 border border-primary/30 text-primary text-xs font-bold uppercase tracking-wider mb-6">
+<span class="material-symbols-outlined text-sm">auto_awesome</span>
+                    Because you loved Interstellar
+                </div>
+<h1 class="text-5xl md:text-7xl font-bold mb-4">Astral Horizon</h1>
+<div class="flex flex-wrap items-center gap-6 text-sm md:text-base font-medium text-slate-300 mb-6">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-yellow-500 fill-1">star</span>
+                        4.9 (12k)
+                    </span>
+<span class="px-2 py-0.5 rounded border border-slate-500 text-xs uppercase">PG-13</span>
+<span>2024</span>
+<span>2h 45m</span>
+<span class="text-primary">Sci-Fi &amp; Adventure</span>
+</div>
+<p class="text-slate-300 text-lg leading-relaxed mb-10 max-w-2xl">
+                    When a cosmic anomaly threatens the fabric of spacetime, a disgraced pilot must lead a desperate mission across the galaxy to find a new home for humanity before the horizon collapses forever.
+                </p>
+<div class="flex flex-wrap gap-4 mb-20">
+<button class="flex items-center gap-2 bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-lg font-bold transition-all shadow-lg shadow-primary/25">
+<span class="material-symbols-outlined fill-1">play_arrow</span>
+                        Watch Now
+                    </button>
+<button class="flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white border border-white/10 px-8 py-4 rounded-lg font-bold transition-all">
+<span class="material-symbols-outlined">add</span>
+                        Add to List
+                    </button>
+<button class="flex items-center justify-center size-14 rounded-lg bg-white/10 hover:bg-white/20 border border-white/10 transition-colors">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</div>
+<!-- Ratings Section (Component reuse style) -->
+<section class="relative z-20 px-6 lg:px-20 mb-16">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 bg-primary/5 border border-primary/10 p-8 rounded-2xl backdrop-blur-sm">
+<div class="flex flex-col gap-2">
+<p class="text-primary text-5xl font-black tracking-tight">4.9</p>
+<div class="flex gap-1">
+<span class="material-symbols-outlined text-primary fill-1">star</span>
+<span class="material-symbols-outlined text-primary fill-1">star</span>
+<span class="material-symbols-outlined text-primary fill-1">star</span>
+<span class="material-symbols-outlined text-primary fill-1">star</span>
+<span class="material-symbols-outlined text-primary fill-1">star</span>
+</div>
+<p class="text-slate-400 text-sm font-medium mt-1 uppercase tracking-widest">Global Audience Rating</p>
+</div>
+<div class="grid grid-cols-[24px_1fr_40px] items-center gap-y-3">
+<p class="text-xs font-bold text-slate-400">5</p>
+<div class="flex h-1.5 flex-1 overflow-hidden rounded-full bg-primary/10">
+<div class="rounded-full bg-primary" style="width: 85%;"></div>
+</div>
+<p class="text-slate-400 text-xs font-bold text-right">85%</p>
+<p class="text-xs font-bold text-slate-400">4</p>
+<div class="flex h-1.5 flex-1 overflow-hidden rounded-full bg-primary/10">
+<div class="rounded-full bg-primary" style="width: 10%;"></div>
+</div>
+<p class="text-slate-400 text-xs font-bold text-right">10%</p>
+<p class="text-xs font-bold text-slate-400">3</p>
+<div class="flex h-1.5 flex-1 overflow-hidden rounded-full bg-primary/10">
+<div class="rounded-full bg-primary" style="width: 5%;"></div>
+</div>
+<p class="text-slate-400 text-xs font-bold text-right">5%</p>
+</div>
+</div>
+</section>
+<!-- Similar Content Carousel -->
+<section class="relative z-20 pb-20 overflow-hidden">
+<div class="px-6 lg:px-20 mb-8 flex items-center justify-between">
+<h3 class="text-2xl font-bold">Similar Adventures</h3>
+<div class="flex gap-2">
+<button class="size-10 rounded-full border border-primary/30 flex items-center justify-center hover:bg-primary/20 text-primary">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="size-10 rounded-full border border-primary/30 flex items-center justify-center hover:bg-primary/20 text-primary">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="flex gap-6 overflow-x-auto px-6 lg:px-20 pb-4 no-scrollbar">
+<!-- Movie Card 1 -->
+<div class="flex-none w-64 group cursor-pointer">
+<div class="relative aspect-[2/3] rounded-xl overflow-hidden mb-3 border border-white/5">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Astronaut floating in deep space near a galaxy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOgOOCcnzGFc6ndhoNRS1W4RNu6g4QsnzxHGvTvLnnbVQHwWfNVc-ROEg9mvkVuwlyHzsPxUvX5P6g_PUfGczaq7U-L_9_JVL1oNanscZjtYC0leQHXFgXWxat9doeiDxSMtf01e56hQnDIEmsGIR0mmvVuM1RcQo3RL5yGxqhhXpufRPO1sJL4AawoEx1fxnZQFdfrMTOH1qfVOzHrwyTR5zU0ZIkI6AXpf1tm4KEwVIfcYhG57RZku6DWfWfZNHR23rqOv8yy3o"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+<button class="w-full py-2 bg-primary text-white font-bold rounded text-sm">Preview</button>
+</div>
+</div>
+<h4 class="font-bold text-sm">Nebula Drifters</h4>
+<p class="text-xs text-slate-400">2023 • Sci-Fi</p>
+</div>
+<!-- Movie Card 2 -->
+<div class="flex-none w-64 group cursor-pointer">
+<div class="relative aspect-[2/3] rounded-xl overflow-hidden mb-3 border border-white/5">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Martian landscape with red dust and small base" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjcc81HMIkq_kIeB9tZ7J2YQF1J9SPJjSjP2e2gBslMGHJPAPwZ4dB1p0NlJWqmkB-flTREji9hTQzkubKpjWBMISYzI8N1SsBqWfcnTAXgGvUGDRZheUczms3v33Fub-snBVuy1hanW20OpvfeESr4CFKC_jfSJgx-NKt72r4Eu61UgYPx_rmrEjs7E57ps9cTg6gcinZdLk_d2HifzyF8imy3AqZGMkr_OZ5_f6e6-_HW1o2UF-Jyvgj-_3Nu6CgIYyiJrngYjs"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+<button class="w-full py-2 bg-primary text-white font-bold rounded text-sm">Preview</button>
+</div>
+</div>
+<h4 class="font-bold text-sm">Red Planet Echoes</h4>
+<p class="text-xs text-slate-400">2022 • Mystery</p>
+</div>
+<!-- Movie Card 3 -->
+<div class="flex-none w-64 group cursor-pointer">
+<div class="relative aspect-[2/3] rounded-xl overflow-hidden mb-3 border border-white/5">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Planet Earth seen from high orbit with city lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiqna5RVKlgP9kTcf_7Kc5Fr3Fwk9KRlFEqAjaJvAyvwEAQI_OhuQAD3bTMYZLA9Dgq2cwVtAyMC99JhULo-HqT6bdhl0BcXyrkWiDlD_ofWRLMB_i4tNYpSZPkXxOt4WEcBa9ShGGN-3kGitNcvMYuRvZSz0zLNAw_ib5gjWGQqXLpp2mORiQhNZ8f9cKWO9dy8mm_eM1cMP7dJK8wQfBLZ64lIXGtITVdFpFmJluW0RWlsBWDyYUNzMpI1_n13zZWov1GfGCjY4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+<button class="w-full py-2 bg-primary text-white font-bold rounded text-sm">Preview</button>
+</div>
+</div>
+<h4 class="font-bold text-sm">Last Orbit</h4>
+<p class="text-xs text-slate-400">2024 • Drama</p>
+</div>
+<!-- Movie Card 4 -->
+<div class="flex-none w-64 group cursor-pointer">
+<div class="relative aspect-[2/3] rounded-xl overflow-hidden mb-3 border border-white/5">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Deep space nebula with purple and pink gas" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWD9NgARHcNn5RbCFvp5pXu7LGttarWh3AUAdkrN6cfCzcg2wZlJALnESIujKSbmKxmLCc5tKQUaDPgtwpvICB-47gZHFL7ICduSmOpB6KuX-x7ohxThI0qQurpOOBizGSqceErPrk_i_mF8J9RCttdw67N-h4xUHVkrpBvB2gAUabDcoAgfmbmBmiOxxw84CV6rHXN7Ouksz59dkM2ELAihuuLevmbluo6nPv80VX3cdHXGxlz_azSA7rlG1rJz2VaNooYZVdyRw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+<button class="w-full py-2 bg-primary text-white font-bold rounded text-sm">Preview</button>
+</div>
+</div>
+<h4 class="font-bold text-sm">Beyond The Void</h4>
+<p class="text-xs text-slate-400">2021 • Thriller</p>
+</div>
+<!-- Movie Card 5 -->
+<div class="flex-none w-64 group cursor-pointer">
+<div class="relative aspect-[2/3] rounded-xl overflow-hidden mb-3 border border-white/5">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Starry night sky over dark silhouettes of trees" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATlrLhfgs4uw0lo7vY3HnR-3vcm8P_LmBFEjF9u70H_L08IfNUC8dmZF4WYY_UTXrVVBC9u5QUM0nGM4yKUZ88YdNZgVP-FurzNwx6mYBYgsNhK_dyg77Ao3Dau_ZUwF5BPDlvKuyj2aSiZ3zjFo8MbOWDqxw5u7LrWeZuLeOA-emCq8A_2s-t30BLfN4z43Y2jzSBztNSe4FB1XEHGKbyF-33RUzy2ZybvMSagpTsyHKPOAH6n3WnKDrpJz8_yor7BrHQnhgHY_Q"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+<button class="w-full py-2 bg-primary text-white font-bold rounded text-sm">Preview</button>
+</div>
+</div>
+<h4 class="font-bold text-sm">Starlight Legacy</h4>
+<p class="text-xs text-slate-400">2023 • Fantasy</p>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-background-dark border-t border-primary/10 py-12 px-6 lg:px-20">
+<div class="flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="flex items-center gap-3">
+<div class="flex items-center justify-center size-8 rounded bg-primary/20 text-primary">
+<span class="material-symbols-outlined text-sm">database</span>
+</div>
+<span class="font-bold text-lg tracking-tight">SmartRec</span>
+</div>
+<div class="flex gap-8 text-slate-400 text-sm">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">Help Center</a>
+</div>
+<div class="text-slate-500 text-xs">
+                    © 2024 SmartRec AI Entertainment. All rights reserved.
+                </div>
+</div>
+</footer>
+</div>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</body></html>

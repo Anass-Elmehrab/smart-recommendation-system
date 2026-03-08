@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SmartRec - AI Streaming Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f42525",
+                        "background-light": "#f8f5f5",
+                        "background-dark": "#1a0a0a",
+                        "surface-dark": "#2a1212",
+                        "accent-dark": "#3d1a1a",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #3d1a1a;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-64 border-r border-accent-dark hidden md:flex flex-col bg-background-light dark:bg-background-dark">
+<div class="p-6 flex items-center gap-3">
+<div class="bg-primary p-2 rounded-lg">
+<span class="material-symbols-outlined text-white">movie_filter</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight">SmartRec</h1>
+</div>
+<nav class="flex-1 px-4 space-y-2 mt-4">
+<a class="flex items-center gap-3 px-4 py-3 bg-primary/10 text-primary rounded-xl transition-colors" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 hover:bg-accent-dark/50 rounded-xl transition-colors text-slate-600 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span>Browse</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 hover:bg-accent-dark/50 rounded-xl transition-colors text-slate-600 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined">bookmarks</span>
+<span>Watchlist</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 hover:bg-accent-dark/50 rounded-xl transition-colors text-slate-600 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span>AI Insights</span>
+</a>
+<div class="pt-6 pb-2 px-4 text-xs font-bold text-slate-500 uppercase tracking-widest">Personal</div>
+<a class="flex items-center gap-3 px-4 py-3 hover:bg-accent-dark/50 rounded-xl transition-colors text-slate-600 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined">history</span>
+<span>History</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 hover:bg-accent-dark/50 rounded-xl transition-colors text-slate-600 dark:text-slate-400" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<div class="p-4 m-4 bg-accent-dark rounded-2xl">
+<p class="text-xs text-slate-400 mb-2">PRO PLAN</p>
+<p class="text-sm font-bold mb-3">Unlock AI Multi-Genre Fusion</p>
+<button class="w-full bg-primary text-white text-sm py-2 rounded-lg font-bold">Upgrade Now</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col overflow-hidden">
+<!-- Header -->
+<header class="h-16 border-b border-accent-dark flex items-center justify-between px-8 bg-background-light/50 dark:bg-background-dark/50 backdrop-blur-md sticky top-0 z-50">
+<div class="flex-1 max-w-xl">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full bg-accent-dark/30 border-none focus:ring-1 focus:ring-primary rounded-xl pl-12 pr-4 py-2 text-sm placeholder:text-slate-500" placeholder="Predictive Search: 'Shows like Interstellar'..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-400 hover:text-white transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-primary rounded-full"></span>
+</button>
+<div class="h-8 w-[1px] bg-accent-dark"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-xs font-bold">Alex Johnson</p>
+<p class="text-[10px] text-primary uppercase">Premium</p>
+</div>
+<div class="size-10 rounded-full border-2 border-primary overflow-hidden">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="Portrait of a young man with a slight smile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-eyQoMroHQtX-PfmAmx7ieGbt2I1WeAkTE_YUJEO2hOksaGBoYUyZgTlQ-9Z5VgIOiXn4XSAoaicKbW9kuobwK0a98Xn3tYELl_p_Ko6lt9CEsaFOgCHXVSgBMtfHZrQXHl7W59TibsF3F53AE87CBdSaZksleUOi8E3utdYTagx6U6SOt0RW2WVRKeMZO7pnWdwwI7k7OAuJcIYtsmO9yVhgXl88bhs_mQmuVPCRtY2cqyNzmF8iIXFJIaqIxxBfWq0Kwh5Ec00"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto custom-scrollbar p-8">
+<!-- Welcome Section -->
+<section class="mb-10">
+<h2 class="text-4xl font-bold mb-2">Welcome back, Alex</h2>
+<p class="text-slate-400">Our AI has curated 12 new recommendations based on your Sci-Fi preference.</p>
+</section>
+<!-- Top Grid: AI Insights -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+<!-- AI Insight: Genre -->
+<div class="bg-gradient-to-br from-primary/20 to-accent-dark p-6 rounded-2xl border border-primary/20 relative overflow-hidden group">
+<div class="relative z-10">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined text-primary text-3xl">rocket_launch</span>
+<span class="text-[10px] font-bold bg-primary text-white px-2 py-1 rounded">AI METRIC</span>
+</div>
+<h3 class="text-slate-400 text-sm font-medium uppercase tracking-wider">Most Watched Genre</h3>
+<p class="text-2xl font-bold">Sci-Fi Thrillers</p>
+<div class="mt-4 flex items-center gap-2 text-xs text-green-400">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span>14% increase from last week</span>
+</div>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-9xl">science</span>
+</div>
+</div>
+<!-- AI Insight: Watch Time -->
+<div class="bg-surface-dark p-6 rounded-2xl border border-accent-dark">
+<h3 class="text-slate-400 text-sm font-medium uppercase tracking-wider mb-4">Watch Time (Weekly)</h3>
+<div class="flex items-end gap-2 mb-4">
+<p class="text-4xl font-bold">24.5</p>
+<p class="text-slate-400 text-sm mb-1">Hours</p>
+</div>
+<div class="w-full bg-accent-dark h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[70%]"></div>
+</div>
+<p class="text-xs text-slate-500 mt-2">Target: 35 hours for Master Streamer badge</p>
+</div>
+<!-- AI Insight: Suggested -->
+<div class="bg-surface-dark p-6 rounded-2xl border border-accent-dark">
+<h3 class="text-slate-400 text-sm font-medium uppercase tracking-wider mb-4">Suggested New Genres</h3>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-accent-dark rounded-full text-xs font-medium hover:bg-primary transition-colors cursor-pointer">Neo-Noir</span>
+<span class="px-3 py-1 bg-accent-dark rounded-full text-xs font-medium hover:bg-primary transition-colors cursor-pointer">Space Opera</span>
+<span class="px-3 py-1 bg-accent-dark rounded-full text-xs font-medium hover:bg-primary transition-colors cursor-pointer">Cyberpunk</span>
+<span class="px-3 py-1 bg-accent-dark rounded-full text-xs font-medium hover:bg-primary transition-colors cursor-pointer">Post-Apocalyptic</span>
+<span class="px-3 py-1 bg-accent-dark rounded-full text-xs font-medium hover:bg-primary transition-colors cursor-pointer">Astra-Docu</span>
+</div>
+<p class="text-[10px] text-slate-500 mt-4 italic">Based on your interest in "The Expanse" and "Tenet"</p>
+</div>
+</section>
+<!-- Continue Watching -->
+<section class="mb-12">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-xl font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">play_circle</span>
+                            Continue Watching
+                        </h3>
+<a class="text-primary text-sm font-medium hover:underline" href="#">View All</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
+<!-- Card 1 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-video rounded-xl overflow-hidden mb-3">
+<img alt="Sci-Fi Movie" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Futuristic spaceship flying through a colorful nebula" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3sqvAV6nV8QFGFR2b6h3wAA_wX-6YBna8G4oLDuMj6PG4VFKMIrLMu-XKq_Vb_Q2K5vnW7To3-5YlmbkiYFPjt0zlJzry3f9T_VifM5IZUx9SfkbKnGQ18_uUdRXVxky3QkH8VDMYaRM_ZLCgjqw2rhlz5CEfAm4ZVrSj4NcFEr9AZaYDbfUVDjls0E33be8Gu3hXQuSuqM5j9PDm1dYseh6Xqcc5wdh5SOP0UI0S6M-GSz45Pwg3RhlDJafONaQ1_joSXVCjVsc"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-4xl">play_arrow</span>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-slate-700">
+<div class="bg-primary h-full w-[65%]"></div>
+</div>
+</div>
+<h4 class="font-bold text-sm">Solaris Drift</h4>
+<p class="text-xs text-slate-400">S2 : E4 • 15m remaining</p>
+</div>
+<!-- Card 2 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-video rounded-xl overflow-hidden mb-3">
+<img alt="Landscape" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Gloomy dark forest with mysterious blue light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgl5e_6gtWt0zx3qN9pGcyfuCA_i2ED11f-uAdUC5-c7bPHjY3ZIERtllq0Fzk09I-CdYJFHzXRDwbb8lJ78T7csadrp8rcCIvLiKOlyZQz5zYnQiZvZIkKwQV6omTorxrWozGcEZShcXhVGbSBj-Z-h1ek6Tqibuc9z9NNRkXga5AtKHlqFm_6niaU3qbmGha5d_-Cg5IB-Yo_1pgb-KQXm3P60bvy6ON2fcnaO2C_K1ga978Pkp_CO_r3UNM6VvYd4FPaA0oSsY"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-4xl">play_arrow</span>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-slate-700">
+<div class="bg-primary h-full w-[30%]"></div>
+</div>
+</div>
+<h4 class="font-bold text-sm">Silent Echoes</h4>
+<p class="text-xs text-slate-400">Movie • 1h 40m remaining</p>
+</div>
+<!-- Card 3 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-video rounded-xl overflow-hidden mb-3">
+<img alt="Tech" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Satellite view of earth with digital grid overlays" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDU_tGdrzmnkqj1P7WDAiRbNao-LoBEmyKXmrR-YCpnhTVROjcAoh-MDXPzog85UHv9yuQEWdJIRvSHBBKlQkK-JbnV33YserFnawzYBK0yBOYSTOdoGMxko5cZ2vlQg-55jv4nEOtW8rUjt28WlOr5N73N6TtnU-m_3MHohxv_A75ya1o7KjRBYn0n5ORSUcl3_yN6jPao4k7TbuXILXBLi1LrxVkcUXvZxIFRPpQjjM3S0bm6k4hVtxQjz1RFuLytILUP_uBwvLw"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-4xl">play_arrow</span>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-slate-700">
+<div class="bg-primary h-full w-[90%]"></div>
+</div>
+</div>
+<h4 class="font-bold text-sm">Cyber Core</h4>
+<p class="text-xs text-slate-400">S1 : E10 • 4m remaining</p>
+</div>
+<!-- Card 4 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-video rounded-xl overflow-hidden mb-3">
+<img alt="Stars" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Close up of a human eye reflecting a starry galaxy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0wgMNxywlLcnyT1LLhNT14q4LJLPEh75lpt3WO9yt7m9XIKvComPNhz2zQgun1Tqt27dp3GSToZGBWgcUzn86-bB-scMQ6ea1nFb7R2aZzOLh8t5XsyOTIbdcNhjAg30GhpZM8rf2v53VDNlvWMSymgT20VnFrFdlFkPKr4MlfXLof399cDWsu_hDdPAht-S_7HMvXgJXN8N4UBfjuXXZLFWW6scixcK_FvMbpRrsJZAfdGSadnqZ3XZk8-lpvUsblJKSBsP5-1s"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-4xl">play_arrow</span>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-slate-700">
+<div class="bg-primary h-full w-[15%]"></div>
+</div>
+</div>
+<h4 class="font-bold text-sm">Infinite Horizon</h4>
+<p class="text-xs text-slate-400">Movie • 2h 12m remaining</p>
+</div>
+</div>
+</section>
+<!-- Watchlist Preview -->
+<section>
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-xl font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">bookmark_heart</span>
+                            Watchlist Preview
+                        </h3>
+<div class="flex gap-2">
+<button class="size-8 rounded-full bg-accent-dark flex items-center justify-center hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="size-8 rounded-full bg-accent-dark flex items-center justify-center hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="flex gap-6 overflow-x-auto pb-4 custom-scrollbar">
+<!-- Watchlist Item 1 -->
+<div class="min-w-[180px] group cursor-pointer">
+<div class="relative aspect-[2/3] rounded-xl overflow-hidden mb-2">
+<img alt="Poster" class="w-full h-full object-cover" data-alt="Atmospheric movie poster of a silhouette in a foggy city" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAey38s2yiki71uZg-3liMI6vq1GuiyIuBm6Uk-ZcSf9Zn5bOqjRP6XxPG3qFhopgkI--5vhsEffvGHdFnHU561oQhNl238FtOigT18ZU8fxZXlH7H8dgCUkiAqR5p7vGbmmFfGsUpIEhE3_fhjtA_pUtuWpRCsoS_wJduJLCofRhwjCNTNwhaTelXLGyLDA0Y3qMCJhPr17XHFxH9Fsd-X8-FVrI-rgNJX0vSrpX75tvGWZFP6g3Jd5J1NogK4moASXpDpFDMTtw8"/>
+<div class="absolute top-2 right-2 size-8 bg-black/60 backdrop-blur rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white text-sm">close</span>
+</div>
+</div>
+<p class="font-bold text-xs truncate">Neon District</p>
+<p class="text-[10px] text-slate-500">Added 2 days ago</p>
+</div>
+<!-- Watchlist Item 2 -->
+<div class="min-w-[180px] group cursor-pointer">
+<div class="relative aspect-[2/3] rounded-xl overflow-hidden mb-2">
+<img alt="Poster" class="w-full h-full object-cover" data-alt="Stunning view of the moon from earth orbit" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeTcREvEHy1aSC5aXVpP1GpUGbWz_rHXNxGQqXzcTutyo0-Cs33I7O57hoo7iw4wvmJ5Ktr4RAdwQsfMP2L79vwjx-NVi7Fuhf3AktNuVlhPOegk_4Pre-VivtVo7N1wddY6zcgwoXLbv8T6uIWtb3HHxThqWGBdgP7U7blRuyXBIi_OeNiqKKOEZIICZnEFzu1CS9f3YBle_ZKP6IepD5lch0BODRGEeTi4-1Phr81KPr_t2HHpfdp2tyQendmoSapJyfloLHZyo"/>
+<div class="absolute top-2 right-2 size-8 bg-black/60 backdrop-blur rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white text-sm">close</span>
+</div>
+</div>
+<p class="font-bold text-xs truncate">Lunar Base One</p>
+<p class="text-[10px] text-slate-500">Added 5 days ago</p>
+</div>
+<!-- Watchlist Item 3 -->
+<div class="min-w-[180px] group cursor-pointer">
+<div class="relative aspect-[2/3] rounded-xl overflow-hidden mb-2">
+<img alt="Poster" class="w-full h-full object-cover" data-alt="Classic clock face representing time travel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6zrduRow34Aapyjt6n9rSm7KQrC9a8UGBeGVYwaNy1YcxPtUisJv9ZQrMMvVpsXkW48YF46mm-DzZ5EqM3cEfpl6Vy3S5usShC3vSjSSXrRbpN3l8GPdXD3351RdVuoo-a0meGb1TnTQ66JP89EPvfcbYldaeaFBVDhi4Dp8tICDforf7W0sbLgtRFtXAqTXRdri0aJOIw9lotBOhW9xECK3IcQzMgXPTPwj0urqlSl-qfiT9JYMNKmcHM42Mk5GxgwGjh1V8SRQ"/>
+<div class="absolute top-2 right-2 size-8 bg-black/60 backdrop-blur rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white text-sm">close</span>
+</div>
+</div>
+<p class="font-bold text-xs truncate">The Chronos Key</p>
+<p class="text-[10px] text-slate-500">Added 1 week ago</p>
+</div>
+<!-- Watchlist Item 4 -->
+<div class="min-w-[180px] group cursor-pointer">
+<div class="relative aspect-[2/3] rounded-xl overflow-hidden mb-2">
+<img alt="Poster" class="w-full h-full object-cover" data-alt="Abstract red and black digital landscape" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjfbon5zRCUe4Qq6zCvmaE2OFE84UnI8Jpe4qM3XF44m_x0_JTHMjuPHei_DmDNT2a_Gh3I1LzOaISJyCE15Oxz316z0Od72GA1dkPStdPxbGjU7g_Y4m8gu3Hg0kQOaMfOEhD1ILVUOcsWqu-wrBKBLgfuzSkkX0-0koy8hGDPjOnR7QGjYtXYT6HtmnLouf6F3lXeeTe3hcxMWxQ51zXqdtZvJIpCg78cHU2l0_EGt-CiVbC3Cn7zS4gDYuy-3lzVastUg4xoWY"/>
+<div class="absolute top-2 right-2 size-8 bg-black/60 backdrop-blur rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white text-sm">close</span>
+</div>
+</div>
+<p class="font-bold text-xs truncate">Deep Network</p>
+<p class="text-[10px] text-slate-500">Added 1 week ago</p>
+</div>
+<!-- Watchlist Item 5 -->
+<div class="min-w-[180px] group cursor-pointer">
+<div class="relative aspect-[2/3] rounded-xl overflow-hidden mb-2">
+<img alt="Poster" class="w-full h-full object-cover" data-alt="Abstract white mountain peak with minimal aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuVXk02_t1K7l6jmJBS6kaV3mXeDVjD4anoRKwyNpZl0RNNRz4eFHp2a2_cnn4zynK9h8FqrqDi1vg62R8Ab-LFTeZJQR3NFNO3br1hvcls11MIVdZYSKioOfbwXRL0TjcdzI2QT7nQozT7Wxv6rO9YhybkrXbmm3xlfteR0Kmini2qfI3kz7lYLd6Ge3T15NSkuOQ4QcqJA7ePTZTgNHYspf6ue7HQptNY0OttjvZUc4fyvYWnYlrqTXb0TihEPOWGH8BSvVjIkw"/>
+<div class="absolute top-2 right-2 size-8 bg-black/60 backdrop-blur rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white text-sm">close</span>
+</div>
+</div>
+<p class="font-bold text-xs truncate">The Summit</p>
+<p class="text-[10px] text-slate-500">Added 2 weeks ago</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Right AI Overlay Panel (Contextual) -->
+<div class="w-80 border-l border-accent-dark hidden xl:flex flex-col bg-background-light dark:bg-background-dark p-6 overflow-y-auto custom-scrollbar">
+<h3 class="text-sm font-bold uppercase tracking-widest text-primary mb-6">AI Predictions</h3>
+<div class="space-y-8">
+<div>
+<p class="text-xs text-slate-500 mb-4">MOOD MATCHING</p>
+<div class="bg-surface-dark p-4 rounded-2xl border border-accent-dark">
+<p class="text-sm italic text-slate-300">"You seem to be watching darker themes lately. Recommended for tonight:"</p>
+<div class="mt-4 flex gap-3 items-center">
+<div class="size-12 rounded-lg bg-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">psychology</span>
+</div>
+<div>
+<p class="text-xs font-bold">Mind Hunter: AI</p>
+<p class="text-[10px] text-slate-500">98% Match Score</p>
+</div>
+</div>
+</div>
+</div>
+<div>
+<p class="text-xs text-slate-500 mb-4">FRIENDS WATCHING</p>
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-800"></div>
+<div class="flex-1">
+<p class="text-xs font-bold">Sarah M.</p>
+<p class="text-[10px] text-slate-500">Watching 'Solaris Drift'</p>
+</div>
+<span class="size-2 bg-green-500 rounded-full"></span>
+</div>
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-800"></div>
+<div class="flex-1">
+<p class="text-xs font-bold">Jason K.</p>
+<p class="text-[10px] text-slate-500">Watching 'Silent Echoes'</p>
+</div>
+<span class="size-2 bg-green-500 rounded-full"></span>
+</div>
+</div>
+</div>
+<div class="bg-primary/5 p-4 rounded-2xl border border-primary/10">
+<p class="text-xs font-bold text-primary mb-2">QUICK TIP</p>
+<p class="text-xs text-slate-400 leading-relaxed">Try saying <span class="text-white">"Hey SmartRec, find me a cyberpunk thriller under 2 hours"</span> in the search bar.</p>
+</div>
+</div>
+</div>
+</div>
+</body></html>

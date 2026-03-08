@@ -1,0 +1,316 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="flex h-[calc(100vh-5rem)] overflow-hidden">
+    <!-- Sidebar -->
+    <aside
+        class="w-64 flex-shrink-0 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark/50 flex flex-col justify-between p-4 transition-all duration-300">
+        <div class="flex flex-col gap-8">
+            <div class="flex items-center gap-3 px-2">
+                <div class="bg-primary size-10 rounded-lg flex items-center justify-center text-white">
+                    <span class="material-symbols-outlined">smart_display</span>
+                </div>
+                <div class="flex flex-col">
+                    <h1 class="text-lg font-bold leading-none">SmartRec</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Admin Panel</p>
+                </div>
+            </div>
+            <nav class="flex flex-col gap-2">
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary font-medium"
+                    href="{% url 'dashboard' %}">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span>Dashboard</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
+                    href="{% url 'admin_analytics' %}">
+                    <span class="material-symbols-outlined">analytics</span>
+                    <span>User Analytics</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
+                    href="#">
+                    <span class="material-symbols-outlined">payments</span>
+                    <span>Revenue</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
+                    href="#">
+                    <span class="material-symbols-outlined">video_library</span>
+                    <span>Content Mgmt</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
+                    href="#">
+                    <span class="material-symbols-outlined">group</span>
+                    <span>Community</span>
+                </a>
+            </nav>
+        </div>
+        <div class="flex flex-col gap-2">
+            <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-zinc-800 transition-colors"
+                href="{% url 'profile_settings' %}">
+                <span class="material-symbols-outlined">settings</span>
+                <span>Settings</span>
+            </a>
+            <div class="border-t border-slate-200 dark:border-slate-800 pt-4 mt-2 flex items-center gap-3 px-2">
+                <div class="size-10 rounded-full bg-slate-200 dark:bg-zinc-800 overflow-hidden">
+                    <img class="w-full h-full object-cover" data-alt="User profile avatar placeholder"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsFYgsNcUvlSgluh0XG2o02VpYjIc1_2fz-M3DdCqqSGSsbN_LeKzzrZlJzwccYc7g3RuHlZgZvEzfJ5s1YcfOuvlHuEFRHLcevRvyQo-tCjQhEz6bP4hmat0i8oHscepqbVyW1XldRG_oG5_p-EW3nepSsct3eDABVQyhbFOvtdsNgLGIPUVDHPLTwuXsBmLU9oia5nUC5pM8Mu5xsSadrBBr9w4qMEmbDFbYu8qo4pvQC-Yp9ay6kS-LJjnlshg3Qs6vvp3NPPo" />
+                </div>
+                <div class="flex-1 overflow-hidden">
+                    <p class="text-sm font-semibold truncate">Alex Rivera</p>
+                    <p class="text-xs text-slate-500 truncate">alex@smartrec.ai</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col overflow-y-auto w-full custom-scrollbar relative">
+        <!-- Header -->
+        <header
+            class="h-16 flex-shrink-0 border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md sticky top-0 z-10 flex items-center justify-between px-8">
+            <div class="flex items-center gap-4">
+                <button class="p-2 hover:bg-slate-100 dark:hover:bg-zinc-800 rounded-lg lg:hidden">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <h2 class="text-xl font-bold tracking-tight">Analytics Overview</h2>
+            </div>
+            <div class="flex items-center gap-6">
+                <div
+                    class="hidden md:flex items-center bg-slate-100 dark:bg-zinc-800 rounded-lg px-3 py-1.5 gap-2 border border-slate-200 dark:border-slate-700">
+                    <span class="material-symbols-outlined text-slate-400 text-sm">calendar_month</span>
+                    <span class="text-sm font-medium">Oct 1, 2023 - Oct 31, 2023</span>
+                    <span
+                        class="material-symbols-outlined text-slate-400 text-sm cursor-pointer hover:text-primary">expand_more</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button class="p-2 text-slate-500 hover:text-primary transition-colors">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+                    <button class="p-2 text-slate-500 hover:text-primary transition-colors">
+                        <span class="material-symbols-outlined">search</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+        <!-- Dashboard Body -->
+        <div class="p-8 flex flex-col gap-8 max-w-7xl mx-auto w-full">
+            <!-- KPI Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div
+                    class="bg-white dark:bg-zinc-900/50 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-2 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-lg">
+                            <span class="material-symbols-outlined">group</span>
+                        </div>
+                        <span class="text-green-500 text-sm font-bold flex items-center">
+                            <span class="material-symbols-outlined text-xs">trending_up</span> 12%
+                        </span>
+                    </div>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Total Users</p>
+                    <h3 class="text-3xl font-bold mt-1">128,430</h3>
+                </div>
+                <div
+                    class="bg-white dark:bg-zinc-900/50 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex justify-between items-start mb-4">
+                        <div
+                            class="p-2 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-lg">
+                            <span class="material-symbols-outlined">person_check</span>
+                        </div>
+                        <span class="text-green-500 text-sm font-bold flex items-center">
+                            <span class="material-symbols-outlined text-xs">trending_up</span> 5.2%
+                        </span>
+                    </div>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Active Users</p>
+                    <h3 class="text-3xl font-bold mt-1">85,200</h3>
+                </div>
+                <div
+                    class="bg-white dark:bg-zinc-900/50 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex justify-between items-start mb-4">
+                        <div
+                            class="p-2 bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 rounded-lg">
+                            <span class="material-symbols-outlined">schedule</span>
+                        </div>
+                        <span class="text-green-500 text-sm font-bold flex items-center">
+                            <span class="material-symbols-outlined text-xs">trending_up</span> 8.4%
+                        </span>
+                    </div>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Avg Watch Time</p>
+                    <h3 class="text-3xl font-bold mt-1">42m 12s</h3>
+                </div>
+                <div
+                    class="bg-white dark:bg-zinc-900/50 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-2 bg-primary/10 text-primary rounded-lg">
+                            <span class="material-symbols-outlined">monetization_on</span>
+                        </div>
+                        <span class="text-red-500 text-sm font-bold flex items-center">
+                            <span class="material-symbols-outlined text-xs">trending_down</span> 2.1%
+                        </span>
+                    </div>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Monthly Revenue</p>
+                    <h3 class="text-3xl font-bold mt-1">$452,000</h3>
+                </div>
+            </div>
+            <!-- Charts Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Line Chart Placeholder -->
+                <div
+                    class="lg:col-span-2 bg-white dark:bg-zinc-900/50 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between mb-8">
+                        <div>
+                            <h4 class="text-lg font-bold">User Engagement Trends</h4>
+                            <p class="text-sm text-slate-500">Daily active users vs New signups</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <div class="flex items-center gap-1.5">
+                                <div class="size-2.5 rounded-full bg-primary"></div>
+                                <span class="text-xs text-slate-500">Active</span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <div class="size-2.5 rounded-full bg-slate-300"></div>
+                                <span class="text-xs text-slate-500">New</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="h-64 flex items-end gap-2 px-2 relative">
+                        <!-- Simple SVG Visualization for Line Chart Area -->
+                        <div class="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none">
+                            <span class="material-symbols-outlined text-[120px]">monitoring</span>
+                        </div>
+                        <!-- Mock Data Bars representing engagement trend -->
+                        <div class="flex-1 bg-primary/20 hover:bg-primary transition-all rounded-t h-[40%]"></div>
+                        <div class="flex-1 bg-primary/20 hover:bg-primary transition-all rounded-t h-[55%]"></div>
+                        <div class="flex-1 bg-primary/20 hover:bg-primary transition-all rounded-t h-[45%]"></div>
+                        <div class="flex-1 bg-primary/20 hover:bg-primary transition-all rounded-t h-[70%]"></div>
+                        <div class="flex-1 bg-primary/20 hover:bg-primary transition-all rounded-t h-[85%]"></div>
+                        <div class="flex-1 bg-primary/20 hover:bg-primary transition-all rounded-t h-[60%]"></div>
+                        <div class="flex-1 bg-primary/20 hover:bg-primary transition-all rounded-t h-[75%]"></div>
+                        <div class="flex-1 bg-primary/20 hover:bg-primary transition-all rounded-t h-[90%]"></div>
+                        <div class="flex-1 bg-primary/20 hover:bg-primary transition-all rounded-t h-[65%]"></div>
+                        <div class="flex-1 bg-primary/20 hover:bg-primary transition-all rounded-t h-[50%]"></div>
+                        <div class="flex-1 bg-primary/20 hover:bg-primary transition-all rounded-t h-[80%]"></div>
+                        <div class="flex-1 bg-primary/20 hover:bg-primary transition-all rounded-t h-[95%]"></div>
+                    </div>
+                    <div
+                        class="flex justify-between mt-4 text-[10px] text-slate-400 font-bold uppercase tracking-wider">
+                        <span>Mon</span>
+                        <span>Tue</span>
+                        <span>Wed</span>
+                        <span>Thu</span>
+                        <span>Fri</span>
+                        <span>Sat</span>
+                        <span>Sun</span>
+                    </div>
+                </div>
+                <!-- Pie Chart Placeholder -->
+                <div
+                    class="bg-white dark:bg-zinc-900/50 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                    <h4 class="text-lg font-bold mb-1">Most Watched Categories</h4>
+                    <p class="text-sm text-slate-500 mb-8">Performance by genre</p>
+                    <div class="relative size-48 mx-auto flex items-center justify-center">
+                        <!-- Mock Donut Chart using Conic Gradient -->
+                        <div class="size-full rounded-full"
+                            style="background: conic-gradient(#f42525 0% 40%, #fb923c 40% 65%, #3b82f6 65% 85%, #94a3b8 85% 100%);">
+                        </div>
+                        <div
+                            class="absolute size-32 bg-white dark:bg-zinc-900/80 rounded-full flex items-center justify-center flex-col backdrop-blur-md">
+                            <span class="text-2xl font-bold">1.2M</span>
+                            <span class="text-[10px] text-slate-400 font-bold">TOTAL HITS</span>
+                        </div>
+                    </div>
+                    <div class="mt-8 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="size-2 rounded-full bg-primary"></div>
+                                <span class="text-sm">Entertainment</span>
+                            </div>
+                            <span class="text-sm font-bold">40%</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="size-2 rounded-full bg-orange-400"></div>
+                                <span class="text-sm">Tech &amp; Gadgets</span>
+                            </div>
+                            <span class="text-sm font-bold">25%</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="size-2 rounded-full bg-blue-500"></div>
+                                <span class="text-sm">Education</span>
+                            </div>
+                            <span class="text-sm font-bold">20%</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="size-2 rounded-full bg-slate-400"></div>
+                                <span class="text-sm">Other</span>
+                            </div>
+                            <span class="text-sm font-bold">15%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Table Section -->
+            <div
+                class="bg-white dark:bg-zinc-900/50 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                <div class="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                    <h4 class="text-lg font-bold">Recent User Activity</h4>
+                    <button class="text-sm font-bold text-primary hover:underline">View All</button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead
+                            class="bg-slate-50 dark:bg-zinc-800/50 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                            <tr>
+                                <th class="px-6 py-4">User</th>
+                                <th class="px-6 py-4">Action</th>
+                                <th class="px-6 py-4">Category</th>
+                                <th class="px-6 py-4 text-right">Time</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                            <tr class="hover:bg-slate-50 dark:hover:bg-zinc-800/50 transition-colors">
+                                <td class="px-6 py-4 flex items-center gap-3">
+                                    <div class="size-8 rounded-full bg-slate-200 dark:bg-zinc-700"></div>
+                                    <span class="text-sm font-medium">Jordan Smith</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span
+                                        class="px-2.5 py-1 rounded-full text-xs font-bold bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400">Subscription
+                                        Renewed</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-slate-500">Premium Plan</td>
+                                <td class="px-6 py-4 text-sm text-slate-400 text-right">2 mins ago</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 dark:hover:bg-zinc-800/50 transition-colors">
+                                <td class="px-6 py-4 flex items-center gap-3">
+                                    <div class="size-8 rounded-full bg-slate-200 dark:bg-zinc-700"></div>
+                                    <span class="text-sm font-medium">Sarah Miller</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span
+                                        class="px-2.5 py-1 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400">Watched
+                                        Content</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-slate-500">Documentary</td>
+                                <td class="px-6 py-4 text-sm text-slate-400 text-right">15 mins ago</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50 dark:hover:bg-zinc-800/50 transition-colors">
+                                <td class="px-6 py-4 flex items-center gap-3">
+                                    <div class="size-8 rounded-full bg-slate-200 dark:bg-zinc-700"></div>
+                                    <span class="text-sm font-medium">Mike Chen</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span
+                                        class="px-2.5 py-1 rounded-full text-xs font-bold bg-primary/10 text-primary">Commented</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-slate-500">Tech Review</td>
+                                <td class="px-6 py-4 text-sm text-slate-400 text-right">1 hour ago</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock content %}
